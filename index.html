@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scalp Pro Tools — EA Scalping XAUUSD untuk MT5</title>
+<meta name="description" content="Scalp Pro Tools adalah EA MT5 untuk scalping XAUUSD dengan manajemen risiko otomatis, filter berita, dan setup 5 menit.">
+<meta name="theme-color" content="#06080d">
+<meta property="og:title" content="Scalp Pro Tools — EA Scalping XAUUSD untuk MT5">
+<meta property="og:description" content="Eksekusi disiplin, risiko terukur. Lisensi EA scalping Gold dengan setup 5 menit.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06080d;
+    --bg-2:#090d14;
+    --card:#0d131d;
+    --card-2:#101826;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.14);
+    --text:#eef2f8;
+    --muted:#98a2b3;
+    --mint:#00e5a8;
+    --mint-soft:rgba(0,229,168,.12);
+    --gold:#f5c451;
+    --red:#ff6b81;
+    --container:1160px;
+    --radius:18px;
+    --shadow:0 30px 70px -30px rgba(0,0,0,.85);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.logo,.price{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:rgba(0,229,168,.28)}
+
+  .container{width:min(100% - 40px,var(--container));margin-inline:auto}
+
+  /* ---------- Tombol ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    border-radius:12px;padding:13px 22px;font-weight:600;font-size:14.5px;
+    border:1px solid transparent;transition:.2s;white-space:nowrap;
+  }
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn-primary{
+    background:linear-gradient(135deg,#00e5a8,#00b98a);
+    color:#03130f;
+    box-shadow:0 10px 30px -10px rgba(0,229,168,.65);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(0,229,168,.75)}
+  .btn-ghost{
+    background:rgba(255,255,255,.03);
+    border-color:var(--line-strong);
+    color:var(--text);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.24)}
+  .btn-block{width:100%}
+
+  /* ---------- Promo bar ---------- */
+  .promo{
+    background:linear-gradient(90deg,#08302a,#082a3a 55%,#0a2433);
+    border-bottom:1px solid rgba(0,229,168,.18);
+    color:#c6f4e7;font-size:13px;text-align:center;
+    padding:9px 18px;
+  }
+  .promo strong{color:#fff;font-weight:600}
+  .promo .clock{
+    display:inline-block;margin-left:4px;padding:1px 7px;border-radius:6px;
+    background:rgba(0,229,168,.12);color:var(--mint);
+    font-variant-numeric:tabular-nums;font-weight:700;font-size:12.5px;
+  }
+
+  /* ---------- Navbar ---------- */
+  .nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(6,8,13,.72);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid transparent;
+    transition:border-color .2s,background .2s;
+  }
+  .nav.scrolled{border-bottom-color:var(--line);background:rgba(6,8,13,.92)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;height:70px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px}
+  .logo-mark{
+    width:36px;height:36px;border-radius:11px;flex:none;
+    background:linear-gradient(135deg,#00e5a8,#0a8f74);
+    display:grid;place-items:center;color:#04120e;
+    box-shadow:0 6px 18px -6px rgba(0,229,168,.6);
+  }
+  .logo-mark svg{width:19px;height:19px}
+  .logo small{
+    display:block;font-family:Inter,sans-serif;font-size:9.5px;font-weight:600;
+    letter-spacing:.16em;color:var(--muted);text-transform:uppercase;line-height:1.2;
+  }
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:14px;color:#b7c1d0}
+  .nav-links a{transition:color .15s}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav .btn{padding:10px 18px;font-size:13.5px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:70px 0 26px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:-20% -10% auto;height:720px;pointer-events:none;
+    background:
+      radial-gradient(600px 380px at 78% 22%, rgba(0,229,168,.14), transparent 65%),
+      radial-gradient(700px 420px at 18% 0%, rgba(59,130,246,.12), transparent 65%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000 30%,transparent 75%);
+  }
+  .hero-grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1.04fr .96fr;gap:56px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:6px 13px 6px 9px;border-radius:999px;
+    border:1px solid rgba(0,229,168,.28);background:rgba(0,229,168,.07);
+    color:#8ff5d9;font-size:12px;font-weight:600;letter-spacing:.03em;
+    text-transform:uppercase;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--mint);
+    box-shadow:0 0 0 4px rgba(0,229,168,.15);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 3px rgba(0,229,168,.18)}
+    50%{box-shadow:0 0 0 7px rgba(0,229,168,.04)}
+  }
+  .hero h1{
+    margin:20px 0 18px;font-size:clamp(34px,4.6vw,58px);line-height:1.04;font-weight:700;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(100deg,#7dffdb,#00e5a8 45%,#3ec7ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{color:#aab5c6;font-size:16.5px;max-width:520px;margin:0 0 28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 12px;border-radius:8px;border:1px solid var(--line);
+    background:rgba(255,255,255,.025);color:#b9c4d4;font-size:12px;font-weight:500;
+  }
+  .chip svg{width:13px;height:13px;color:var(--mint)}
+
+  /* ---------- Mock terminal ---------- */
+  .terminal-wrap{position:relative}
+  .terminal{
+    position:relative;border-radius:20px;padding:18px;
+    background:linear-gradient(180deg,#111a27,#0a0f18 60%);
+    border:1px solid rgba(255,255,255,.11);
+    box-shadow:var(--shadow),0 0 0 1px rgba(0,229,168,.05);
+  }
+  .terminal::after{
+    content:"";position:absolute;inset:auto -18% -22% 20%;height:60%;
+    background:radial-gradient(closest-side,rgba(0,229,168,.16),transparent);
+    filter:blur(20px);pointer-events:none;z-index:-1;
+  }
+  .term-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .term-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#dbe3ee}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px rgba(0,229,168,.9)}
+  .term-ver{font-size:11px;color:#93a0b3;border:1px solid var(--line);padding:2px 8px;border-radius:6px}
+  .equity-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .equity-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#93a0b3}
+  .equity{font-family:"Space Grotesk";font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .equity small{font-size:16px;color:#8b97a9;font-weight:500}
+  .delta{
+    display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;
+    color:var(--mint);background:rgba(0,229,168,.1);border:1px solid rgba(0,229,168,.22);
+    padding:3px 9px;border-radius:7px;margin-bottom:5px;
+  }
+  .spark{margin:14px 0 6px;border-radius:12px;overflow:hidden;background:rgba(0,229,168,.03)}
+  .spark svg{width:100%;height:auto}
+  .term-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px}
+  .tstat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+  .tstat b{display:block;font-family:"Space Grotesk";font-size:15px;font-weight:600}
+  .tstat span{font-size:10px;color:#93a0b3;letter-spacing:.02em}
+  .positions{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:7px}
+  .pos{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px}
+  .pos .pair{display:flex;align-items:center;gap:8px;color:#c7d1df}
+  .tag{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:4px;letter-spacing:.05em}
+  .tag.buy{background:rgba(0,229,168,.14);color:#5ff0c7}
+  .tag.sell{background:rgba(255,107,129,.14);color:#ff98a8}
+  .pos .pnl{color:var(--mint);font-weight:600;font-variant-numeric:tabular-nums}
+  .term-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:13px;padding-top:11px;border-top:1px solid var(--line);
+    font-size:11.5px;color:#8b97a9;
+  }
+  .toggle{
+    display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;
+    color:#05231b;background:var(--mint);padding:3px 9px;border-radius:999px;
+  }
+  .float-tag{
+    position:absolute;z-index:2;
+    display:flex;align-items:center;gap:8px;
+    background:rgba(13,19,29,.88);border:1px solid var(--line-strong);
+    border-radius:11px;padding:9px 12px;font-size:11.5px;font-weight:600;
+    box-shadow:0 16px 34px -16px #000;backdrop-filter:blur(8px);
+  }
+  .float-tag svg{width:15px;height:15px;color:var(--mint)}
+  .float-tag.t1{top:-16px;right:-10px}
+  .float-tag.t2{bottom:34px;left:-26px}
+  .term-note{font-size:10.5px;color:#8b97a9;margin:12px 4px 0;line-height:1.5}
+
+  /* ---------- Stats strip ---------- */
+  .stats{
+    margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.015),transparent);
+  }
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:26px 0}
+  .stat{padding:4px 18px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat b{display:block;font-family:"Space Grotesk";font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.02em}
+  .stat b em{font-style:normal;color:var(--mint)}
+  .stat span{font-size:11.5px;color:var(--muted)}
+  .stats-note{font-size:10.5px;color:#8b97a9;padding-bottom:16px;margin-top:-6px}
+
+  /* ---------- Section umum ---------- */
+  section{padding:88px 0}
+  .section-head{max-width:660px;margin-bottom:44px}
+  .kicker{
+    display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--mint);margin-bottom:12px;
+  }
+  h2{font-size:clamp(27px,3.4vw,40px);line-height:1.12;margin:0 0 14px;font-weight:700}
+  .section-head p{margin:0;color:#a4afc0;font-size:15.5px}
+
+  /* ---------- Fitur ---------- */
+  .features{background:linear-gradient(180deg,transparent,rgba(255,255,255,.012),transparent)}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feature{
+    position:relative;padding:26px 24px;border-radius:16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px solid var(--line);
+    transition:border-color .25s,transform .25s,background .25s;
+  }
+  .feature:hover{border-color:rgba(0,229,168,.35);transform:translateY(-3px)}
+  .icon-box{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(0,229,168,.09);border:1px solid rgba(0,229,168,.18);
+    color:var(--mint);margin-bottom:18px;
+  }
+  .icon-box svg{width:21px;height:21px}
+  .feature h3{font-size:16.5px;margin:0 0 8px;font-weight:600}
+  .feature p{margin:0;font-size:13.5px;color:#9da8b9;line-height:1.65}
+
+  /* ---------- Langkah ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{position:relative;padding:26px 24px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+  .step-num{
+    font-family:"Space Grotesk";font-size:38px;font-weight:700;line-height:1;
+    color:transparent;-webkit-text-stroke:1px rgba(0,229,168,.55);margin-bottom:16px;
+  }
+  .step h3{font-size:16px;margin:0 0 7px;font-weight:600}
+  .step p{margin:0;font-size:13.5px;color:#9da8b9}
+  .step:not(:last-child)::after{
+    content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);
+    color:rgba(0,229,168,.5);font-size:17px;z-index:1;
+  }
+
+  /* ---------- Harga ---------- */
+  .pricing{background:
+    radial-gradient(700px 400px at 50% 0%,rgba(0,229,168,.06),transparent 65%),
+    var(--bg-2);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pricing .section-head{margin-inline:auto;text-align:center}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{
+    position:relative;display:flex;flex-direction:column;
+    padding:28px 26px;border-radius:18px;background:var(--card);
+    border:1px solid var(--line);transition:transform .25s,border-color .25s;
+  }
+  .plan:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+  .plan.featured{
+    background:linear-gradient(var(--card-2),var(--card-2)) padding-box,
+               linear-gradient(160deg,rgba(0,229,168,.85),rgba(0,229,168,.12) 55%,rgba(62,199,255,.5)) border-box;
+    border:1px solid transparent;
+    box-shadow:0 30px 70px -35px rgba(0,229,168,.4);
+    transform:translateY(-8px);
+  }
+  .plan.featured:hover{transform:translateY(-11px)}
+  .plan-badge{
+    position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(135deg,#00e5a8,#3ec7ff);color:#03130f;
+    font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .plan h3{font-size:17px;margin:0 0 4px;font-weight:600}
+  .plan .plan-sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+  .price{display:flex;align-items:baseline;gap:5px;font-weight:700;letter-spacing:-.03em}
+  .price .cur{font-size:15px;color:#9aa6b8;font-weight:500}
+  .price .num{font-size:clamp(30px,3.4vw,37px);line-height:1}
+  .plan .per{font-size:12px;color:var(--muted);font-weight:500;margin-top:5px}
+  .plan .save{
+    display:inline-block;margin-top:9px;font-size:11px;font-weight:600;
+    color:var(--mint);background:rgba(0,229,168,.1);border-radius:6px;padding:2px 8px;
+  }
+  .plan ul{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:10px;font-size:13px;color:#b6c1d1}
+  .plan ul li{display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+  .plan ul li svg{width:15px;height:15px;flex:none;color:var(--mint);margin-top:2px}
+  .plan .btn{margin-top:auto}
+  .price-note{text-align:center;font-size:11.5px;color:#9aa6b8;margin-top:22px}
+
+  /* ---------- Form ---------- */
+  .lead-section{position:relative;overflow:hidden}
+  .lead-section::before{
+    content:"";position:absolute;inset:auto -10% -30% 30%;height:520px;
+    background:radial-gradient(closest-side,rgba(0,229,168,.1),transparent);
+    pointer-events:none;
+  }
+  .lead-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .lead-copy h2{margin-bottom:14px}
+  .lead-copy > p{color:#a4afc0;font-size:15px;margin:0 0 26px}
+  .benefit-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .benefit-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#c3cddb}
+  .benefit-list .tick{
+    width:24px;height:24px;border-radius:50%;flex:none;
+    display:grid;place-items:center;background:rgba(0,229,168,.12);
+    border:1px solid rgba(0,229,168,.25);color:var(--mint);margin-top:1px;
+  }
+  .benefit-list .tick svg{width:13px;height:13px}
+  .benefit-list small{display:block;color:#8590a2;font-size:12px;margin-top:2px}
+
+  .form-card{
+    background:linear-gradient(180deg,#101825,#0b111a);
+    border:1px solid var(--line-strong);border-radius:20px;
+    padding:28px;box-shadow:var(--shadow);
+    transition:box-shadow .3s,border-color .3s;
+  }
+  .form-card.flash{border-color:rgba(0,229,168,.6);box-shadow:0 0 0 3px rgba(0,229,168,.18),var(--shadow)}
+  .form-card h3{margin:0 0 4px;font-size:19px;font-weight:600}
+  .form-card .form-sub{margin:0 0 20px;font-size:12.5px;color:var(--muted)}
+  .wa-notice{
+    display:flex;gap:9px;align-items:flex-start;
+    background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.25);
+    color:#f3d492;font-size:12px;border-radius:10px;padding:10px 12px;margin-bottom:16px;
+  }
+  .wa-notice svg{width:15px;height:15px;flex:none;margin-top:2px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:#b9c3d2;margin-bottom:7px}
+  .field label .req{color:var(--mint)}
+  .field input,.field select,.field textarea{
+    width:100%;background:#080d15;border:1px solid var(--line);
+    border-radius:11px;padding:11px 13px;font-size:14px;color:#fff;
+    outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .field textarea{resize:vertical;min-height:74px;line-height:1.5}
+  .field input::placeholder,.field textarea::placeholder{color:#5f6b7d}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-color:rgba(0,229,168,.6);box-shadow:0 0 0 3px rgba(0,229,168,.12);
+  }
+  .field select{
+    appearance:none;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,#8490a3 50%),linear-gradient(135deg,#8490a3 50%,transparent 50%);
+    background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+    padding-right:34px;
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .form-card .btn{margin-top:6px}
+  .form-foot{font-size:11px;color:#8b97a9;text-align:center;margin:12px 0 0;line-height:1.5}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:820px;margin-inline:auto}
+  .faq details{
+    border:1px solid var(--line);border-radius:13px;background:var(--card);
+    margin-bottom:10px;overflow:hidden;transition:border-color .2s;
+  }
+  .faq details[open]{border-color:rgba(0,229,168,.3);background:var(--card-2)}
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:17px 20px;font-size:14.5px;font-weight:600;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{
+    width:22px;height:22px;border-radius:6px;flex:none;display:grid;place-items:center;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);
+    transition:transform .2s,background .2s,color .2s;color:#aeb9c9;font-size:15px;line-height:1;
+  }
+  .faq details[open] summary .plus{transform:rotate(45deg);background:rgba(0,229,168,.12);color:var(--mint);border-color:rgba(0,229,168,.3)}
+  .faq .answer{padding:0 20px 18px;font-size:13.5px;color:#9da8b9;max-width:92%}
+  .faq .answer p{margin:0 0 8px}
+  .faq .answer p:last-child{margin:0}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);background:#05070b;padding:52px 0 26px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px;margin-bottom:38px}
+  .foot-brand p{font-size:12.5px;color:#8590a2;max-width:280px;margin:14px 0 0;line-height:1.6}
+  .foot-col h3{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b95a5;margin:0 0 14px;font-weight:700}
+  .foot-col a{display:block;font-size:13px;color:#b3bdcc;padding:4px 0;transition:color .15s}
+  .foot-col a:hover{color:var(--mint)}
+  .disclaimer{
+    border-top:1px solid var(--line);padding-top:22px;font-size:11px;color:#8b95a5;line-height:1.7;
+  }
+  .disclaimer strong{color:#98a2b3;font-weight:600}
+  .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:#8792a3;margin-top:16px}
+
+  /* ---------- WA float & mobile CTA ---------- */
+  .wa-float{
+    position:fixed;right:22px;bottom:22px;z-index:70;
+    width:52px;height:52px;border-radius:50%;
+    display:grid;place-items:center;
+    background:#25d366;color:#052e18;
+    box-shadow:0 12px 30px -8px rgba(37,211,102,.65);
+    transition:transform .2s;
+  }
+  .wa-float:hover{transform:scale(1.06)}
+  .wa-float svg{width:26px;height:26px}
+  .mobile-cta{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:65;
+    background:rgba(8,12,18,.94);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line-strong);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    align-items:center;justify-content:space-between;gap:12px;
+  }
+  .mobile-cta .mc-price{font-size:11px;color:var(--muted);line-height:1.3}
+  .mobile-cta .mc-price b{display:block;font-family:"Space Grotesk";font-size:15px;color:#fff}
+  .mobile-cta .btn{padding:11px 18px;font-size:13.5px}
+
+  /* ---------- Reveal (hanya aktif jika JS berjalan) ---------- */
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsif ---------- */
+  @media (max-width:1020px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .hero{padding-top:54px}
+    .terminal-wrap{max-width:560px;margin-inline:auto;width:100%}
+    .hero p.lead{max-width:none}
+    .feature-grid{grid-template-columns:repeat(2,1fr)}
+    .lead-grid{grid-template-columns:1fr;gap:34px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:860px){
+    .plans{grid-template-columns:1fr;max-width:460px;margin-inline:auto;gap:14px}
+    .plan.featured{transform:none}
+    .plan.featured:hover{transform:translateY(-3px)}
+    .steps{grid-template-columns:1fr}
+    .step:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-15px;transform:translateX(50%)}
+    .stats-grid{grid-template-columns:1fr 1fr;gap:18px 0;padding:22px 0}
+    .stat{border-left:0;padding:0 10px}
+    .stat:nth-child(odd){border-right:1px solid var(--line)}
+    .float-tag{display:none}
+    .wa-float{display:none}
+    .mobile-cta{display:flex}
+    body{padding-bottom:70px}
+    section{padding:64px 0}
+    .nav-inner{height:62px}
+    .logo small{display:none}
+  }
+  @media (max-width:560px){
+    .container{width:calc(100% - 32px)}
+    .hero h1{font-size:33px}
+    .hero-actions .btn{flex:1;padding:12px 16px;font-size:13.5px}
+    .feature-grid{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .form-card{padding:22px 18px}
+    .promo{font-size:11.5px;line-height:1.5}
+    .promo .clock{display:block;margin:3px 0 0}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:26px}
+    .plan{padding:24px 20px}
+    .price .num{font-size:34px}
+    .equity{font-size:26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Promo bar ===== -->
+<div class="promo">
+  <strong>Launch promo:</strong> diskon 30% + bonus panduan setup —
+  berakhir dalam <span class="clock" id="clock">—</span>
+</div>
+
+<!-- ===== Navbar ===== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="logo" aria-label="Scalp Pro Tools">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l5-6 4 3 5-7 4 4"/>
+        </svg>
+      </span>
+      <span>Scalp Pro <small>Tools • EA MT5</small></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#harga">
+        Beli Lisensi
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>EA Scalping XAUUSD • MT5</span>
+
+        <h1>Scalping Gold <span class="grad">otomatis</span>, dengan aturan yang jelas.</h1>
+
+        <p class="lead">
+          Scalp Pro Tools mengeksekusi entry, stop loss, dan take profit di XAUUSD
+          sesuai aturan risiko yang kamu tentukan. Tanpa emosi, tanpa begadang
+          menatap chart.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#harga">
+            Ambil Lisensi Sekarang
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#cara-kerja">Lihat Cara Kerja</a>
+        </div>
+
+        <div class="chips">
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
+            Setup 5 menit
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
+            Risiko 1% per trade
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
+            Support Telegram
+          </span>
+        </div>
+      </div>
+
+      <!-- Mock terminal -->
+      <div class="terminal-wrap">
+        <div class="float-tag t1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M5 16h14"/></svg>
+          Risk 1% / trade
+        </div>
+        <div class="float-tag t2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 9-12h-7z"/></svg>
+          Entry otomatis
+        </div>
+
+        <div class="terminal" role="img" aria-label="Contoh tampilan dashboard Scalp Pro EA">
+          <div class="term-head">
+            <div class="term-title"><span class="live-dot"></span> Scalp Pro EA</div>
+            <span class="term-ver">v4.01</span>
+          </div>
+
+          <div class="equity-row">
+            <div>
+              <div class="equity-label">Equity (akun demo)</div>
+              <div class="equity">$10.240<small>,55</small></div>
+            </div>
+            <span class="delta">▲ 18,4% <span style="font-weight:500;color:#7f8b9d">30 hari</span></span>
+          </div>
+
+          <div class="spark" aria-hidden="true">
+            <svg viewBox="0 0 400 132" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#00e5a8" stop-opacity=".32"/>
+                  <stop offset="1" stop-color="#00e5a8" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#0a8f74"/>
+                  <stop offset=".6" stop-color="#00e5a8"/>
+                  <stop offset="1" stop-color="#7dffdb"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(255,255,255,.06)" stroke-width="1">
+                <line x1="0" y1="33" x2="400" y2="33"/>
+                <line x1="0" y1="66" x2="400" y2="66"/>
+                <line x1="0" y1="99" x2="400" y2="99"/>
+              </g>
+              <path d="M0 112 C22 108 34 96 52 99 C70 102 80 78 100 82 C120 86 130 66 150 70 C170 74 180 48 200 54 C220 60 230 38 250 43 C270 48 280 26 300 32 C320 38 332 18 352 22 C372 26 386 12 400 14 L400 132 L0 132 Z" fill="url(#areaGrad)"/>
+              <path d="M0 112 C22 108 34 96 52 99 C70 102 80 78 100 82 C120 86 130 66 150 70 C170 74 180 48 200 54 C220 60 230 38 250 43 C270 48 280 26 300 32 C320 38 332 18 352 22 C372 26 386 12 400 14"
+                    fill="none" stroke="url(#lineGrad)" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="400" cy="14" r="4" fill="#00e5a8"/>
+              <circle cx="400" cy="14" r="9" fill="none" stroke="#00e5a8" stroke-opacity=".3"/>
+            </svg>
+          </div>
+
+          <div class="term-stats">
+            <div class="tstat"><b>2.41</b><span>Profit factor*</span></div>
+            <div class="tstat"><b>78%</b><span>Win rate*</span></div>
+            <div class="tstat"><b>6.2%</b><span>Max drawdown*</span></div>
+          </div>
+
+          <div class="positions">
+            <div class="pos">
+              <span class="pair"><span class="tag buy">BUY</span> XAUUSD <span style="color:#6f7a8c">0.10</span></span>
+              <span class="pnl">+$84,20</span>
+            </div>
+            <div class="pos">
+              <span class="pair"><span class="tag sell">SELL</span> XAUUSD <span style="color:#6f7a8c">0.10</span></span>
+              <span class="pnl">+$41,60</span>
+            </div>
+          </div>
+
+          <div class="term-foot">
+            <span>Auto-trading di MT5</span>
+            <span class="toggle">● ON</span>
+          </div>
+        </div>
+
+        <p class="term-note">
+          *Tampilan demo. Angka di atas adalah contoh — ganti dengan hasil pengujianmu
+          sendiri sebelum halaman ini dipublikasikan.
+        </p>
+      </div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="container stats reveal">
+      <div class="stats-grid">
+        <div class="stat"><b>12 <em>bln</em></b><span>Periode backtest*</span></div>
+        <div class="stat"><b>2.41</b><span>Profit factor*</span></div>
+        <div class="stat"><b>78<em>%</em></b><span>Win rate*</span></div>
+        <div class="stat"><b>6.2<em>%</em></b><span>Max drawdown*</span></div>
+      </div>
+      <p class="stats-note">*Angka contoh. Kinerja masa lalu tidak menjamin hasil di masa depan.</p>
+    </div>
+  </section>
+
+  <!-- ===== Fitur ===== -->
+  <section class="features" id="fitur">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Kenapa Scalp Pro Tools</span>
+        <h2>Dibuat untuk trader yang sibuk, bukan yang mau judi.</h2>
+        <p>Semua keputusan penting tetap di tanganmu. EA hanya memastikan eksekusinya konsisten, setiap kali.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg>
+          </div>
+          <h3>Entry presisi di M5</h3>
+          <p>Membaca area supply &amp; demand lalu mengonfirmasi momentum sebelum eksekusi, bukan menembak sembarangan.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Manajemen risiko otomatis</h3>
+          <p>Lot dihitung dari saldo dan risiko per trade. Stop loss dan take profit langsung terpasang saat posisi dibuka.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/><path d="M4 20 20 4"/></svg>
+          </div>
+          <h3>Dua arah, satu aturan</h3>
+          <p>Buy saat struktur naik, sell saat struktur turun. EA mengikuti aturan yang sama di setiap kondisi market.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+          </div>
+          <h3>Filter berita &amp; spread</h3>
+          <p>Menghindari entry saat spread melebar atau menjelang rilis data berdampak tinggi, seperti NFP dan FOMC.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>
+          </div>
+          <h3>Plug &amp; play di MT5</h3>
+          <p>Pasang file, izinkan auto-trading, selesai. Panduan langkah demi langkah disertakan untuk pemula.</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+          </div>
+          <h3>Update &amp; support</h3>
+          <p>Update versi gratis dan grup Telegram untuk tanya jawab seputar instalasi maupun pengaturan EA.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Cara kerja ===== -->
+  <section id="cara-kerja">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Cara Kerja</span>
+        <h2>Dari checkout ke auto-trading dalam 3 langkah.</h2>
+        <p>Tanpa instalasi rumit. Kalau kamu bisa memasang indikator di MT5, kamu bisa memasang EA ini.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <div class="step-num">01</div>
+          <h3>Pilih paket &amp; hubungi kami</h3>
+          <p>Klik paket yang kamu mau, isi form singkat, lalu tim kami konfirmasi pesanan lewat WhatsApp.</p>
+        </article>
+        <article class="step reveal">
+          <div class="step-num">02</div>
+          <h3>Terima file &amp; akses</h3>
+          <p>Kamu mendapat file EA, panduan PDF, dan undangan grup Telegram setelah pembayaran dikonfirmasi.</p>
+        </article>
+        <article class="step reveal">
+          <div class="step-num">03</div>
+          <h3>Pasang &amp; aktifkan</h3>
+          <p>Ikuti panduan 5 menit. Butuh bantuan? Tim kami siap memandu sampai EA berjalan di chart XAUUSD.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Harga ===== -->
+  <section class="pricing" id="harga">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Harga Lisensi</span>
+        <h2>Pilih paket yang sesuai gaya trading-mu.</h2>
+        <p>Semua paket termasuk panduan setup, akses grup support, dan update versi selama masa lisensi.</p>
+      </div>
+
+      <!-- GANTI: harga, isi fitur, dan masa aktif di bawah ini -->
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>Starter</h3>
+          <p class="plan-sub">Cocok untuk mencoba sistem</p>
+          <div class="price">
+            <span class="cur">Rp</span><span class="num">499.000</span>
+          </div>
+          <div class="per">per bulan</div>
+
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>1 akun MT5</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Semua fitur inti</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Panduan setup PDF</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Support grup Telegram</li>
+          </ul>
+
+          <button class="btn btn-ghost btn-block" data-plan="Starter">Pilih Starter</button>
+        </article>
+
+        <article class="plan featured reveal">
+          <span class="plan-badge">Paling Populer</span>
+          <h3>Pro</h3>
+          <p class="plan-sub">Pilihan mayoritas trader</p>
+          <div class="price">
+            <span class="cur">Rp</span><span class="num">1.199.000</span>
+          </div>
+          <div class="per">per 3 bulan</div>
+          <span class="save">Hemat 20% vs paket bulanan</span>
+
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>2 akun MT5</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Semua fitur inti</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Panduan setup PDF + video</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Prioritas support</li>
+          </ul>
+
+          <button class="btn btn-primary btn-block" data-plan="Pro">Pilih Pro</button>
+        </article>
+
+        <article class="plan reveal">
+          <h3>Lifetime</h3>
+          <p class="plan-sub">Sekali bayar, tanpa perpanjangan</p>
+          <div class="price">
+            <span class="cur">Rp</span><span class="num">2.499.000</span>
+          </div>
+          <div class="per">sekali bayar</div>
+
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>3 akun MT5</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Semua fitur inti</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Update seumur hidup</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Sesi setup 1-on-1</li>
+          </ul>
+
+          <button class="btn btn-ghost btn-block" data-plan="Lifetime">Pilih Lifetime</button>
+        </article>
+      </div>
+
+      <p class="price-note">Harga perkenalan. Pembayaran dikonfirmasi manual oleh tim sebelum lisensi dikirim.</p>
+    </div>
+  </section>
+
+  <!-- ===== Form lisensi ===== -->
+  <section class="lead-section" id="daftar">
+    <div class="container lead-grid">
+      <div class="lead-copy reveal">
+        <span class="kicker">Ambil Lisensi</span>
+        <h2>Satu form, langsung terhubung ke tim kami.</h2>
+        <p>Isi data di samping. Tim akan menghubungi kamu via WhatsApp untuk konfirmasi paket, pembayaran, dan jadwal instalasi.</p>
+
+        <ul class="benefit-list">
+          <li>
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span>Konsultasi sebelum beli<small>Tanya dulu soal modal, broker, dan pengaturan risiko.</small></span>
+          </li>
+          <li>
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span>Panduan setup PDF + video<small>Langkah demi langkah, dari unduh sampai EA aktif.</small></span>
+          </li>
+          <li>
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span>Bantuan instalasi<small>Tim memandu lewat chat atau remote jika kamu kesulitan.</small></span>
+          </li>
+          <li>
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span>Garansi bantuan sampai aktif<small>Kami dampingi sampai EA berjalan di chart kamu.</small></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-card reveal" id="formCard">
+        <h3>Form pemesanan lisensi</h3>
+        <p class="form-sub">Data hanya dipakai untuk memproses pesananmu.</p>
+
+        <!-- Peringatan ini muncul otomatis jika nomor WhatsApp masih placeholder -->
+        <div class="wa-notice" id="waNotice" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          <span>Mode demo: nomor WhatsApp belum diatur. Ganti <code>WA_NUMBER</code> di bagian script sebelum dipublikasikan.</span>
+        </div>
+
+        <form id="leadForm" novalidate>
+          <div class="field">
+            <label for="nama">Nama lengkap <span class="req">*</span></label>
+            <input type="text" id="nama" name="nama" placeholder="Nama kamu" required minlength="2" autocomplete="name">
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="whatsapp">Nomor WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="08xxxxxxxxxx" required minlength="9" inputmode="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="paket">Paket <span class="req">*</span></label>
+              <select id="paket" name="paket" required>
+                <option value="" disabled selected>Pilih paket</option>
+                <option value="Starter">Starter — 1 bulan</option>
+                <option value="Pro">Pro — 3 bulan</option>
+                <option value="Lifetime">Lifetime</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pengalaman">Pengalaman trading</label>
+            <select id="pengalaman" name="pengalaman">
+              <option value="Baru mulai">Baru mulai</option>
+              <option value="1–2 tahun">1–2 tahun</option>
+              <option value="3 tahun atau lebih">3 tahun atau lebih</option>
+              <option value="Sudah pakai EA lain">Sudah pakai EA lain</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="catatan">Catatan (opsional)</label>
+            <textarea id="catatan" name="catatan" placeholder="Misal: pakai broker X, modal $500, mau dibantu setup."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            Kirim ke WhatsApp
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15L2 22l5.15-1.5A9.9 9.9 0 1 0 12.04 2Zm5.77 14.1c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.55c.18 0 .42-.07.65.5.24.58.8 2 .87 2.14.07.15.12.32.02.51-.1.2-.15.32-.3.5-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.6 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+          </button>
+
+          <p class="form-foot">Dengan mengirim form, kamu setuju dihubungi oleh tim Scalp Pro Tools melalui WhatsApp.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+        <span class="kicker">FAQ</span>
+        <h2>Pertanyaan yang sering muncul.</h2>
+        <p>Belum ketemu jawabannya? Tanya langsung lewat WhatsApp, kami balas di jam kerja.</p>
+      </div>
+
+      <div class="faq reveal">
+        <details open>
+          <summary>Apakah Scalp Pro Tools menjamin profit?<span class="plus">+</span></summary>
+          <div class="answer"><p>Tidak. EA ini adalah alat bantu eksekusi, bukan jaminan hasil. Trading XAUUSD memiliki risiko tinggi dan hasil bisa berbeda tergantung kondisi market, modal, serta pengaturan risiko.</p></div>
+        </details>
+
+        <details>
+          <summary>Broker apa saja yang didukung?<span class="plus">+</span></summary>
+          <div class="answer"><p>EA berjalan di MetaTrader 5 dan bisa dipasang di akun MT5 mana pun. Untuk hasil yang lebih stabil, gunakan broker dengan spread rendah dan eksekusi cepat, terutama untuk XAUUSD.</p></div>
+        </details>
+
+        <details>
+          <summary>Berapa modal minimal yang disarankan?<span class="plus">+</span></summary>
+          <div class="answer"><p>Disarankan mulai dari $500–$1.000 dengan risiko 1% per trade agar perhitungan lot tetap wajar. Kamu tetap bisa mencoba di akun demo tanpa risiko.</p></div>
+        </details>
+
+        <details>
+          <summary>Bisa dipakai di akun demo?<span class="plus">+</span></summary>
+          <div class="answer"><p>Bisa, dan sangat disarankan. Jalankan di demo minimal 1–2 minggu untuk melihat cara kerja EA sebelum memakai dana sungguhan.</p></div>
+        </details>
+
+        <details>
+          <summary>Berapa akun yang bisa memakai satu lisensi?<span class="plus">+</span></summary>
+          <div class="answer"><p>Tergantung paket: Starter 1 akun, Pro 2 akun, dan Lifetime 3 akun. Butuh lebih banyak akun? Hubungi kami untuk penawaran tambahan.</p></div>
+        </details>
+
+        <details>
+          <summary>Bagaimana cara mendapatkan update?<span class="plus">+</span></summary>
+          <div class="answer"><p>Update versi dibagikan melalui grup Telegram member dan portal lisensi. Selama masa lisensi aktif, kamu tidak dikenakan biaya tambahan untuk update.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/></svg>
+          </span>
+          <span>Scalp Pro <small>Tools • EA MT5</small></span>
+        </a>
+        <p>EA scalping XAUUSD dengan aturan eksekusi dan manajemen risiko yang jelas. Dibangun untuk trader yang ingin disiplin, bukan sekadar ikut tren.</p>
+      </div>
+
+      <div class="foot-col">
+        <h3>Produk</h3>
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#harga">Harga</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="foot-col">
+        <h3>Akun</h3>
+        <!-- Ganti dengan URL portal lisensi milikmu -->
+        <a href="https://veltera-scalp-pro.vercel.app/index.html" target="_blank" rel="noopener">Login member</a>
+        <a href="#daftar">Ambil lisensi</a>
+        <a href="#daftar">Hubungi tim</a>
+      </div>
+
+      <div class="foot-col">
+        <h3>Kontak</h3>
+        <a href="#" id="waLink">WhatsApp</a>
+        <a href="mailto:hello@example.com">hello@example.com</a>
+        <a href="#daftar">Jam kerja 09.00–17.00 WIB</a>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Peringatan risiko:</strong> Trading forex, CFD, dan logam mulia memiliki risiko tinggi dan dapat menyebabkan kerugian melebihi ekspektasi. Kinerja masa lalu tidak menjamin hasil di masa depan. Seluruh konten di halaman ini bersifat edukasi dan bukan saran investasi. Pastikan kamu memahami risiko sebelum menggunakan EA pada akun riil.
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Scalp Pro Tools. Semua hak dilindungi.</span>
+      <span>Dibuat untuk MetaTrader 5.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== WhatsApp float ===== -->
+<a class="wa-float" id="waFloat" href="#" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15L2 22l5.15-1.5A9.9 9.9 0 1 0 12.04 2Zm5.77 14.1c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.55c.18 0 .42-.07.65.5.24.58.8 2 .87 2.14.07.15.12.32.02.51-.1.2-.15.32-.3.5-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.6 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+</a>
+
+<!-- ===== Mobile CTA ===== -->
+<div class="mobile-cta">
+  <div class="mc-price">Mulai dari<b>Rp 499.000</b></div>
+  <a class="btn btn-primary" href="#harga">Ambil Lisensi</a>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* =========================================================
+     GANTI NOMOR WHATSAPP DI SINI
+     Format: 62 + nomor tanpa 0 di depan.
+     Contoh: 0812-3456-7890  ->  "6281234567890"
+     ========================================================= */
+  const WA_NUMBER = "6285189117408";
+
+  const PLACEHOLDER_WA = "6281234567890";
+  const BRAND = "Scalp Pro Tools";
+
+  const $ = (sel) => document.querySelector(sel);
+
+  /* ---------- Tahun footer ---------- */
+  const yearEl = $("#year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Peringatan nomor placeholder ---------- */
+  if (WA_NUMBER === PLACEHOLDER_WA) {
+    const notice = $("#waNotice");
+    if (notice) notice.hidden = false;
+  }
+
+  /* ---------- Link WhatsApp umum ---------- */
+  const waGreeting = encodeURIComponent(
+    `Halo ${BRAND}, saya mau tanya soal lisensi EA-nya.`
+  );
+  const waUrl = `https://wa.me/${WA_NUMBER}?text=${waGreeting}`;
+  const waFloat = $("#waFloat");
+  const waLink = $("#waLink");
+  if (waFloat) waFloat.href = waUrl;
+  if (waLink) waLink.href = waUrl;
+
+  /* ---------- Countdown promo ---------- */
+  const clock = $("#clock");
+  // GANTI tanggal berakhirnya promo di sini
+  const promoEnd = new Date("2026-11-30T23:59:59+07:00").getTime();
+  const pad = (n) => String(n).padStart(2, "0");
+
+  function tick() {
+    if (!clock) return;
+    const diff = promoEnd - Date.now();
+    if (diff <= 0) {
+      clock.textContent = "berakhir";
+      return;
+    }
+    const total = Math.floor(diff / 1000);
+    const d = Math.floor(total / 86400);
+    const h = Math.floor((total % 86400) / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+
+    clock.textContent = d > 0
+      ? `${d} hari ${pad(h)}:${pad(m)}:${pad(s)}`
+      : `${pad(h)}:${pad(m)}:${pad(s)}`;
+
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  /* ---------- Nav shadow saat scroll ---------- */
+  const nav = $("#nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- Animasi reveal ---------- */
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = document.querySelectorAll(".reveal");
+
+  if (reduced || !("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    items.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- Pilih paket -> isi form ---------- */
+  document.querySelectorAll("[data-plan]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const plan = btn.dataset.plan;
+      const select = $("#paket");
+      if (select) select.value = plan;
+
+      const section = $("#daftar");
+      if (section) section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+
+      const card = $("#formCard");
+      const name = $("#nama");
+
+      setTimeout(() => {
+        if (card) {
+          card.classList.add("flash");
+          setTimeout(() => card.classList.remove("flash"), 1600);
+        }
+        if (name) name.focus({ preventScroll: true });
+      }, reduced ? 0 : 450);
+    });
+  });
+
+  /* ---------- Form -> WhatsApp ---------- */
+  const form = $("#leadForm");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const nama = $("#nama").value.trim();
+    const paket = $("#paket").value;
+    const pengalaman = $("#pengalaman").value;
+    const catatan = $("#catatan").value.trim();
+
+    // Normalisasi nomor: 08xx -> 628xx, 8xx -> 628xx
+    let wa = $("#whatsapp").value.replace(/\D/g, "");
+    if (wa.startsWith("0")) wa = "62" + wa.slice(1);
+    else if (wa.startsWith("8")) wa = "62" + wa;
+
+    if (wa.length < 10 || wa.length > 15) {
+      const input = $("#whatsapp");
+      input.setCustomValidity("Masukkan nomor WhatsApp yang valid, misalnya 08123456789.");
+      input.reportValidity();
+      input.addEventListener("input", () => input.setCustomValidity(""), { once: true });
+      return;
+    }
+
+    const lines = [
+      `Halo ${BRAND}! Saya mau ambil lisensi.`,
+      "",
+      `Nama: ${nama}`,
+      `WhatsApp: ${wa}`,
+      `Paket: ${paket}`,
+      `Pengalaman: ${pengalaman}`,
+    ];
+    if (catatan) lines.push(`Catatan: ${catatan}`);
+    lines.push("", "Mohon info langkah selanjutnya. Terima kasih.");
+
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank", "noopener");
+  });
+
+  /* ---------- FAQ: hanya satu terbuka ---------- */
+  const faqs = document.querySelectorAll(".faq details");
+  faqs.forEach((item) => {
+    item.addEventListener("toggle", () => {
+      if (!item.open) return;
+      faqs.forEach((other) => {
+        if (other !== item) other.open = false;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
