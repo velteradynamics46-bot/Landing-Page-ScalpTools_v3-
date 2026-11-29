@@ -3,12 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scalp Pro Tools — EA Scalping XAUUSD untuk MT5</title>
-<meta name="description" content="Scalp Pro Tools adalah EA MT5 untuk scalping XAUUSD dengan manajemen risiko otomatis, filter berita, dan setup 5 menit.">
+<title>Veltera ScalpTools — Indikator &amp; EA Scalping XAUUSD MT5</title>
+<meta name="description" content="Veltera ScalpTools: zona entry T0 Tools, base DBD &amp; RBR, PAC &amp; Swing Trend M15/H1, dan EA semi-manual untuk scalping XAUUSD di MetaTrader 5.">
 <meta name="theme-color" content="#06080d">
-<meta property="og:title" content="Scalp Pro Tools — EA Scalping XAUUSD untuk MT5">
-<meta property="og:description" content="Eksekusi disiplin, risiko terukur. Lisensi EA scalping Gold dengan setup 5 menit.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://landing-page-scalptoolsv3.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2300e5a8'/%3E%3Cpath d='M4 17l5-6 4 3 5-7' fill='none' stroke='%2304130f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<meta property="og:site_name" content="Veltera ScalpTools">
+<meta property="og:locale" content="id_ID">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://landing-page-scalptoolsv3.vercel.app/">
+<meta property="og:title" content="Veltera ScalpTools — Scalping Gold dengan zona entry yang jelas">
+<meta property="og:description" content="Indikator zona + EA semi-manual untuk XAUUSD. M1/M5 untuk eksekusi, PAC &amp; Swing Trend M15/H1 untuk bias. Backtest 8 bulan: PF 1.65, WR 64%, DD 5.5%.">
+<!-- Tambahkan setelah gambar OG tersedia di folder assets/:
+     <meta property="og:image" content="https://domain-kamu.com/assets/og-veltera.jpg">
+     <meta name="twitter:card" content="summary_large_image"> -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Veltera ScalpTools — Indikator &amp; EA Scalping XAUUSD">
+<meta name="twitter:description" content="Zona entry, base DBD &amp; RBR, PAC &amp; Swing Trend, dan EA semi-manual dalam satu alur kerja.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Veltera ScalpTools",
+  "description": "Paket indikator dan EA semi-manual untuk scalping XAUUSD di MetaTrader 5: zona entry T0 Tools, base DBD & RBR, serta PAC & Swing Trend M15/H1.",
+  "brand": { "@type": "Brand", "name": "Veltera ScalpTools" },
+  "category": "Trading Tools",
+  "offers": [
+    { "@type": "Offer", "name": "T0 Tools", "price": "999000", "priceCurrency": "IDR", "availability": "https://schema.org/InStock" },
+    { "@type": "Offer", "name": "Base DBD & RBR", "price": "1399000", "priceCurrency": "IDR", "availability": "https://schema.org/InStock" },
+    { "@type": "Offer", "name": "Scalp Tools v3", "price": "3000000", "priceCurrency": "IDR", "availability": "https://schema.org/InStock" }
+  ]
+}
+</script>
+
+<!-- ANALITIK: isi ID lalu hapus komentar sebelum publikasi.
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-XXXXXXX");
+</script>
+-->
+
 <script>document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,6 +154,16 @@
   .nav-links a:hover{color:#fff}
   .nav-cta{display:flex;align-items:center;gap:10px}
   .nav .btn{padding:10px 18px;font-size:13.5px}
+  .nav-burger{
+    display:none;width:40px;height:40px;flex:none;border-radius:11px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+    color:var(--text);place-items:center;transition:background .2s;
+  }
+  .nav-burger:hover{background:rgba(255,255,255,.08)}
+  .nav-burger svg{width:20px;height:20px}
+  .nav-burger .x{display:none}
+  .nav.open .nav-burger .burger{display:none}
+  .nav.open .nav-burger .x{display:block}
 
   /* ---------- Hero ---------- */
   .hero{position:relative;padding:70px 0 26px;overflow:hidden}
@@ -284,6 +334,162 @@
     color:rgba(0,229,168,.5);font-size:17px;z-index:1;
   }
 
+  /* ---------- Performa ---------- */
+  .perf{position:relative;border-top:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(0,229,168,.035),transparent 60%)}
+  .perf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .perf-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px;display:flex;flex-direction:column;gap:3px;
+    transition:border-color .25s,transform .25s;
+  }
+  .perf-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .perf-card b{
+    font-family:"Space Grotesk";font-size:clamp(26px,3vw,34px);
+    font-weight:700;letter-spacing:-.03em;line-height:1.1;
+  }
+  .perf-card b em{font-style:normal;font-size:.52em;color:var(--mint);margin-left:3px;letter-spacing:0}
+  .perf-card > span{font-size:12.5px;color:#c3cddb;font-weight:600}
+  .perf-card small{font-size:11.5px;color:#8b97a9;line-height:1.5}
+  .perf-card.hl{
+    border-color:rgba(0,229,168,.32);
+    background:linear-gradient(180deg,rgba(0,229,168,.09),rgba(0,229,168,.015));
+  }
+  .perf-note{
+    font-size:11.5px;color:#8b97a9;line-height:1.6;
+    margin:20px 0 0;padding-left:14px;border-left:2px solid rgba(0,229,168,.35);
+  }
+
+  /* ---------- Testimoni ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .testi{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:24px 22px;display:flex;flex-direction:column;gap:14px;
+  }
+  .testi .quote{margin:0;font-size:13.5px;color:#c3cddb;line-height:1.7;flex:1}
+  .testi .result{
+    align-self:flex-start;font-size:11px;font-weight:600;color:var(--mint);
+    background:rgba(0,229,168,.1);border-radius:6px;padding:2px 8px;
+  }
+  .testi .who{display:flex;align-items:center;gap:11px}
+  .testi .avatar{
+    width:36px;height:36px;border-radius:50%;flex:none;overflow:hidden;
+    display:grid;place-items:center;font-size:13px;font-weight:700;
+    background:rgba(0,229,168,.12);border:1px solid rgba(0,229,168,.25);color:var(--mint);
+  }
+  .testi .avatar img{width:100%;height:100%;object-fit:cover}
+  .testi .who b{display:block;font-size:13px;font-weight:600}
+  .testi .who small{display:block;font-size:11.5px;color:#8b97a9}
+
+  /* ---------- Deliverables ---------- */
+  .deliver{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;text-align:left}
+  .deliver > div{
+    display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#b6c1d1;
+    background:rgba(255,255,255,.025);border:1px solid var(--line);
+    border-radius:12px;padding:13px 14px;line-height:1.5;
+  }
+  .deliver svg{width:16px;height:16px;flex:none;color:var(--mint);margin-top:2px}
+
+  /* ---------- Alur siklus ---------- */
+  .alur-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .alur-step{
+    position:relative;padding:24px 22px;border-radius:16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px solid var(--line);transition:border-color .25s,transform .25s;
+  }
+  .alur-step:hover{border-color:rgba(0,229,168,.3);transform:translateY(-2px)}
+  .alur-num{
+    display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;
+    font-family:"Space Grotesk";font-size:12px;font-weight:700;margin-bottom:13px;
+    background:rgba(0,229,168,.12);border:1px solid rgba(0,229,168,.28);color:var(--mint);
+  }
+  .alur-step h3{font-size:15px;margin:0 0 7px;font-weight:600}
+  .alur-step p{margin:0;font-size:12.8px;color:#9da8b9;line-height:1.65}
+  .stop-bar{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;
+    margin-top:18px;padding:14px 18px;border-radius:12px;
+    background:rgba(245,196,81,.06);border:1px solid rgba(245,196,81,.22);
+    font-size:12px;color:#e7d3a4;text-align:center;
+  }
+  .stop-bar b{color:#fff;font-weight:600}
+  .stop-bar .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;
+    font-size:11px;font-weight:700;
+  }
+  .stop-bar .pill.up{background:rgba(0,229,168,.14);color:#5ff0c7;border:1px solid rgba(0,229,168,.3)}
+  .stop-bar .pill.dn{background:rgba(255,107,129,.14);color:#ff98a8;border:1px solid rgba(255,107,129,.3)}
+
+  /* ---------- Materi (view only) ---------- */
+  .materi{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(59,130,246,.035),transparent 55%)}
+  .mreadonly{
+    display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+    font-size:11px;font-weight:600;color:#8ff5d9;
+    background:rgba(0,229,168,.1);border:1px solid rgba(0,229,168,.25);
+    border-radius:999px;padding:5px 12px;
+  }
+  .mreadonly svg{width:13px;height:13px}
+  .mtabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px}
+  .mtab{
+    background:rgba(255,255,255,.03);border:1px solid var(--line);color:#b7c1d0;
+    border-radius:10px;padding:9px 15px;font-size:12.5px;font-weight:600;transition:.18s;
+  }
+  .mtab:hover{color:#fff;border-color:var(--line-strong);background:rgba(255,255,255,.06)}
+  .mtab.is-active{
+    background:rgba(0,229,168,.12);border-color:rgba(0,229,168,.45);color:#8ff5d9;
+  }
+  .mpanel{
+    display:none;
+    background:linear-gradient(180deg,#0d131d,#0a0f18);
+    border:1px solid var(--line);border-radius:18px;padding:30px;
+    -webkit-user-select:none;user-select:none;
+  }
+  .mpanel.is-active{display:block}
+  .mpanel[hidden]{display:none}
+  .mpanel h3{font-size:16.5px;margin:26px 0 10px;font-weight:600}
+  .mpanel h3:first-child{margin-top:0}
+  .mpanel h4{font-size:13.5px;margin:18px 0 7px;font-weight:600;color:#dfe7f2}
+  .mpanel > p{font-size:13.5px;color:#a4afc0;margin:0 0 14px;line-height:1.7}
+  .mpanel ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+  .mpanel ul li{position:relative;padding-left:18px;font-size:13px;color:#a9b4c4;line-height:1.65}
+  .mpanel ul li::before{
+    content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;
+    border-radius:50%;background:rgba(0,229,168,.7);
+  }
+  .mpanel ul li b{color:#e3e9f2;font-weight:600}
+  .mscroll{overflow-x:auto;margin:6px 0 18px;border-radius:10px;border:1px solid var(--line)}
+  .mtable{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+  .mtable th{
+    text-align:left;font-weight:700;font-size:10.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:#8b95a5;padding:10px 12px;
+    border-bottom:1px solid var(--line-strong);background:rgba(255,255,255,.02);white-space:nowrap;
+  }
+  .mtable td{
+    padding:10px 12px;border-bottom:1px solid var(--line);color:#a9b4c4;
+    vertical-align:top;line-height:1.55;
+  }
+  .mtable td:first-child{color:#e3e9f2;font-weight:600;white-space:nowrap}
+  .mtable tr:last-child td{border-bottom:0}
+  .mtable .hl{color:var(--mint);font-weight:600}
+  .mnote{
+    border-left:2px solid rgba(0,229,168,.45);padding:2px 0 2px 14px;
+    font-size:12.5px;color:#8b97a9;line-height:1.65;margin:14px 0 18px;
+  }
+  .mnote b{color:#c3cddb;font-weight:600}
+  .mflow{display:grid;gap:10px;margin:0 0 16px;padding:0;list-style:none;counter-reset:mf}
+  .mflow li{
+    position:relative;padding:11px 14px 11px 42px;border-radius:10px;
+    background:rgba(255,255,255,.025);border:1px solid var(--line);
+    font-size:12.8px;color:#a9b4c4;line-height:1.6;
+  }
+  .mflow li::before{
+    counter-increment:mf;content:counter(mf);
+    position:absolute;left:12px;top:11px;width:20px;height:20px;border-radius:6px;
+    display:grid;place-items:center;font-size:10.5px;font-weight:700;
+    background:rgba(0,229,168,.14);color:var(--mint);
+  }
+  .mflow li b{color:#e3e9f2;font-weight:600}
+
   /* ---------- Harga ---------- */
   .pricing{background:
     radial-gradient(700px 400px at 50% 0%,rgba(0,229,168,.06),transparent 65%),
@@ -316,9 +522,13 @@
   .price{display:flex;align-items:baseline;gap:5px;font-weight:700;letter-spacing:-.03em}
   .price .cur{font-size:15px;color:#9aa6b8;font-weight:500}
   .price .num{font-size:clamp(30px,3.4vw,37px);line-height:1}
+  .price-old{
+    font-size:13px;color:#7f8b9d;text-decoration:line-through;
+    font-weight:500;letter-spacing:0;margin-left:6px;
+  }
   .plan .per{font-size:12px;color:var(--muted);font-weight:500;margin-top:5px}
   .plan .save{
-    display:inline-block;margin-top:9px;font-size:11px;font-weight:600;
+    display:inline-block;align-self:flex-start;margin-top:9px;font-size:11px;font-weight:600;
     color:var(--mint);background:rgba(0,229,168,.1);border-radius:6px;padding:2px 8px;
   }
   .plan ul{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:10px;font-size:13px;color:#b6c1d1}
@@ -326,6 +536,23 @@
   .plan ul li svg{width:15px;height:15px;flex:none;color:var(--mint);margin-top:2px}
   .plan .btn{margin-top:auto}
   .price-note{text-align:center;font-size:11.5px;color:#9aa6b8;margin-top:22px}
+
+  /* ---------- Info order ---------- */
+  .order-info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;text-align:left}
+  .info-card{
+    background:rgba(255,255,255,.025);border:1px solid var(--line);
+    border-radius:14px;padding:20px 22px;
+  }
+  .info-card h3{font-size:14.5px;margin:0 0 8px;font-weight:600}
+  .info-card > p{font-size:12px;color:#9aa6b8;margin:0 0 14px;line-height:1.55}
+  .kv{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .kv li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:12.5px}
+  .kv li span{
+    min-width:68px;color:#8b97a9;font-size:10.5px;
+    text-transform:uppercase;letter-spacing:.09em;font-weight:600;
+  }
+  .kv li b{font-weight:600;font-variant-numeric:tabular-nums;color:#e3e9f2}
+  .kv li small{color:#8b97a9;font-size:11px;width:100%;padding-left:76px}
 
   /* ---------- Form ---------- */
   .lead-section{position:relative;overflow:hidden}
@@ -454,17 +681,37 @@
     .terminal-wrap{max-width:560px;margin-inline:auto;width:100%}
     .hero p.lead{max-width:none}
     .feature-grid{grid-template-columns:repeat(2,1fr)}
+    .perf-grid{grid-template-columns:repeat(2,1fr)}
+    .alur-grid{grid-template-columns:repeat(2,1fr)}
+    .mpanel{padding:24px 22px}
     .lead-grid{grid-template-columns:1fr;gap:34px}
     .foot-grid{grid-template-columns:1fr 1fr}
-    .nav-links{display:none}
+    .nav-burger{display:grid}
+    .nav-links{
+      position:absolute;left:0;right:0;top:100%;
+      display:flex;flex-direction:column;align-items:stretch;gap:0;
+      background:rgba(7,10,16,.98);
+      -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line);
+      padding:6px 20px 14px;
+      opacity:0;transform:translateY(-6px);pointer-events:none;
+      transition:opacity .18s,transform .18s;
+      font-size:15px;
+    }
+    .nav.open .nav-links{opacity:1;transform:none;pointer-events:auto}
+    .nav-links a{padding:13px 0;border-bottom:1px solid var(--line)}
+    .nav-links a:last-child{border-bottom:0}
   }
   @media (max-width:860px){
     .plans{grid-template-columns:1fr;max-width:460px;margin-inline:auto;gap:14px}
     .plan.featured{transform:none}
     .plan.featured:hover{transform:translateY(-3px)}
     .steps{grid-template-columns:1fr}
+    .testi-grid{grid-template-columns:1fr}
+    .deliver{grid-template-columns:1fr 1fr}
     .step:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-15px;transform:translateX(50%)}
     .stats-grid{grid-template-columns:1fr 1fr;gap:18px 0;padding:22px 0}
+    .order-info{grid-template-columns:1fr}
     .stat{border-left:0;padding:0 10px}
     .stat:nth-child(odd){border-right:1px solid var(--line)}
     .float-tag{display:none}
@@ -480,6 +727,12 @@
     .hero h1{font-size:33px}
     .hero-actions .btn{flex:1;padding:12px 16px;font-size:13.5px}
     .feature-grid{grid-template-columns:1fr}
+    .perf-grid{grid-template-columns:1fr}
+    .alur-grid{grid-template-columns:1fr}
+    .mpanel{padding:20px 16px}
+    .mtab{font-size:12px;padding:8px 12px}
+    .perf-card{padding:18px}
+    .deliver{grid-template-columns:1fr}
     .form-grid{grid-template-columns:1fr}
     .form-card{padding:22px 18px}
     .promo{font-size:11.5px;line-height:1.5}
@@ -494,31 +747,41 @@
     html{scroll-behavior:auto}
     .js .reveal{opacity:1;transform:none}
   }
+  @media print{
+    .mtabs,.mpanel{display:none!important}
+    .materi::after{
+      content:"Materi Scalp Tools hanya dapat dibaca di halaman web, tidak tersedia untuk diunduh atau dicetak.";
+      display:block;font-size:12px;color:#444;padding:12px 0;
+    }
+  }
 </style>
 </head>
 <body>
 
 <!-- ===== Promo bar ===== -->
 <div class="promo">
-  <strong>Launch promo:</strong> diskon 30% + bonus panduan setup —
+  <strong>Promo akhir tahun:</strong> hemat 33% untuk paket Scalp Tools v3 —
   berakhir dalam <span class="clock" id="clock">—</span>
 </div>
 
 <!-- ===== Navbar ===== -->
 <header class="nav" id="nav">
   <div class="container nav-inner">
-    <a href="#home" class="logo" aria-label="Scalp Pro Tools">
+    <a href="#home" class="logo" aria-label="Veltera ScalpTools">
       <span class="logo-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 17l5-6 4 3 5-7 4 4"/>
         </svg>
       </span>
-      <span>Scalp Pro <small>Tools • EA MT5</small></span>
+      <span>Veltera ScalpTools <small>Indicator &amp; EA • MT5</small></span>
     </a>
 
-    <nav class="nav-links" aria-label="Navigasi utama">
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
       <a href="#fitur">Fitur</a>
+      <a href="#performa">Performa</a>
+      <a href="#alur">Alur</a>
       <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#materi">Materi</a>
       <a href="#harga">Harga</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -528,6 +791,10 @@
         Beli Lisensi
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </a>
+      <button class="nav-burger" id="navBurger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -537,19 +804,19 @@
   <section class="hero" id="home">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span>EA Scalping XAUUSD • MT5</span>
+        <span class="eyebrow"><span class="dot"></span>Indikator &amp; EA • XAUUSD • MT5</span>
 
-        <h1>Scalping Gold <span class="grad">otomatis</span>, dengan aturan yang jelas.</h1>
+        <h1>Scalping Gold dengan <span class="grad">zona entry</span> yang jelas.</h1>
 
         <p class="lead">
-          Scalp Pro Tools mengeksekusi entry, stop loss, dan take profit di XAUUSD
-          sesuai aturan risiko yang kamu tentukan. Tanpa emosi, tanpa begadang
-          menatap chart.
+          Veltera ScalpTools adalah paket indikator dan EA semi-manual untuk scalping
+          XAUUSD di MT5 — zona entry T0 Tools, base DBD &amp; RBR, dan PAC &amp; Swing
+          Trend M15/H1 dalam satu alur kerja.
         </p>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="#harga">
-            Ambil Lisensi Sekarang
+            Ambil Akses Sekarang
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
           <a class="btn btn-ghost" href="#cara-kerja">Lihat Cara Kerja</a>
@@ -558,15 +825,15 @@
         <div class="chips">
           <span class="chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
-            Setup 5 menit
+            M1 &amp; M5
           </span>
           <span class="chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
-            Risiko 1% per trade
+            PAC &amp; Swing M15/H1
           </span>
           <span class="chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
-            Support Telegram
+            Update seumur hidup
           </span>
         </div>
       </div>
@@ -575,25 +842,25 @@
       <div class="terminal-wrap">
         <div class="float-tag t1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M5 16h14"/></svg>
-          Risk 1% / trade
+          Zona entry
         </div>
         <div class="float-tag t2">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 9-12h-7z"/></svg>
-          Entry otomatis
+          Semi-manual
         </div>
 
-        <div class="terminal" role="img" aria-label="Contoh tampilan dashboard Scalp Pro EA">
+        <div class="terminal" role="img" aria-label="Contoh tampilan panel Veltera ScalpTools">
           <div class="term-head">
-            <div class="term-title"><span class="live-dot"></span> Scalp Pro EA</div>
-            <span class="term-ver">v4.01</span>
+            <div class="term-title"><span class="live-dot"></span> Veltera ScalpTools</div>
+            <span class="term-ver">v3</span>
           </div>
 
           <div class="equity-row">
             <div>
-              <div class="equity-label">Equity (akun demo)</div>
-              <div class="equity">$10.240<small>,55</small></div>
+              <div class="equity-label">Equity (backtest)</div>
+              <div class="equity">$2.450<small>,00</small></div>
             </div>
-            <span class="delta">▲ 18,4% <span style="font-weight:500;color:#7f8b9d">30 hari</span></span>
+            <span class="delta">▲ 145% <span style="font-weight:500;color:#7f8b9d">8 bulan</span></span>
           </div>
 
           <div class="spark" aria-hidden="true">
@@ -623,9 +890,9 @@
           </div>
 
           <div class="term-stats">
-            <div class="tstat"><b>2.41</b><span>Profit factor*</span></div>
-            <div class="tstat"><b>78%</b><span>Win rate*</span></div>
-            <div class="tstat"><b>6.2%</b><span>Max drawdown*</span></div>
+            <div class="tstat"><b>1.65</b><span>Profit factor*</span></div>
+            <div class="tstat"><b>64%</b><span>Win rate*</span></div>
+            <div class="tstat"><b>5.5%</b><span>Max drawdown*</span></div>
           </div>
 
           <div class="positions">
@@ -640,14 +907,13 @@
           </div>
 
           <div class="term-foot">
-            <span>Auto-trading di MT5</span>
-            <span class="toggle">● ON</span>
+            <span>Semi-manual di MT5</span>
+            <span class="toggle">● AKTIF</span>
           </div>
         </div>
 
         <p class="term-note">
-          *Tampilan demo. Angka di atas adalah contoh — ganti dengan hasil pengujianmu
-          sendiri sebelum halaman ini dipublikasikan.
+          *Backtest Jan–Agu 2026, XAUUSD M1. Hasil backtest bukan jaminan hasil live.
         </p>
       </div>
     </div>
@@ -655,12 +921,12 @@
     <!-- Stats strip -->
     <div class="container stats reveal">
       <div class="stats-grid">
-        <div class="stat"><b>12 <em>bln</em></b><span>Periode backtest*</span></div>
-        <div class="stat"><b>2.41</b><span>Profit factor*</span></div>
-        <div class="stat"><b>78<em>%</em></b><span>Win rate*</span></div>
-        <div class="stat"><b>6.2<em>%</em></b><span>Max drawdown*</span></div>
+        <div class="stat"><b>8 <em>bln</em></b><span>Periode backtest*</span></div>
+        <div class="stat"><b>1.65</b><span>Profit factor*</span></div>
+        <div class="stat"><b>64<em>%</em></b><span>Win rate*</span></div>
+        <div class="stat"><b>5.5<em>%</em></b><span>Max drawdown*</span></div>
       </div>
-      <p class="stats-note">*Angka contoh. Kinerja masa lalu tidak menjamin hasil di masa depan.</p>
+      <p class="stats-note">*Backtest Jan–Agu 2026, XAUUSD M1, modal $10–$1.000. Kinerja masa lalu tidak menjamin hasil di masa depan.</p>
     </div>
   </section>
 
@@ -668,9 +934,9 @@
   <section class="features" id="fitur">
     <div class="container">
       <div class="section-head reveal">
-        <span class="kicker">Kenapa Scalp Pro Tools</span>
-        <h2>Dibuat untuk trader yang sibuk, bukan yang mau judi.</h2>
-        <p>Semua keputusan penting tetap di tanganmu. EA hanya memastikan eksekusinya konsisten, setiap kali.</p>
+        <span class="kicker">Kenapa Veltera ScalpTools</span>
+        <h2>Tiga program, satu alur keputusan.</h2>
+        <p>FDA Base memvalidasi zona, Zone DBD-RBR memindai struktur PAC, dan EA mengeksekusi paket layer. EA hanya membaca objek indikator, jadi ketiganya aman berjalan di chart yang sama.</p>
       </div>
 
       <div class="feature-grid">
@@ -678,49 +944,157 @@
           <div class="icon-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg>
           </div>
-          <h3>Entry presisi di M5</h3>
-          <p>Membaca area supply &amp; demand lalu mengonfirmasi momentum sebelum eksekusi, bukan menembak sembarangan.</p>
+          <h3>FDA Base v1.71 — zona Grade A+</h3>
+          <p>Zona hanya muncul jika lolos 5 syarat: filter 4 EMA (20/50/100/200), struktur Leg–Base–Leg, breakout 10 bar, posisi terhadap EMA 200, dan konfluensi EMA 9 timeframe lebih tinggi.</p>
         </article>
 
         <article class="feature reveal">
           <div class="icon-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
-          <h3>Manajemen risiko otomatis</h3>
-          <p>Lot dihitung dari saldo dan risiko per trade. Stop loss dan take profit langsung terpasang saat posisi dibuka.</p>
+          <h3>Zone DBD-RBR v2.03</h3>
+          <p>Memindai zona PAC di sekitar harga tanpa dikunci filter tren. Menghitung sentuhan (maks 3×), menolak zona &gt; 200 pips atau &gt; 20% ATR harian, dan memvalidasi Control lewat candle Pivot.</p>
         </article>
 
         <article class="feature reveal">
           <div class="icon-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/><path d="M4 20 20 4"/></svg>
           </div>
-          <h3>Dua arah, satu aturan</h3>
-          <p>Buy saat struktur naik, sell saat struktur turun. EA mengikuti aturan yang sama di setiap kondisi market.</p>
+          <h3>Konfluensi ★ BEST 100%</h3>
+          <p>Saat kotak zona DBD-RBR beririsan harga dan waktu dengan zona FDA Base, warnanya disorot emas dan diberi label ★ BEST. Prioritas: ★ BEST, lalu FRESH (T0), baru PAC biasa.</p>
         </article>
 
         <article class="feature reveal">
           <div class="icon-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
           </div>
-          <h3>Filter berita &amp; spread</h3>
-          <p>Menghindari entry saat spread melebar atau menjelang rilis data berdampak tinggi, seperti NFP dan FOMC.</p>
+          <h3>Struktur PAC 9 garis</h3>
+          <p>Area = ¼ TA, TP di tengah, CL 20% TA di luar zona, SL 1:1 cermin entry terhadap CL. Layer 1–10 disebar dari Area (L1) sampai Floor/Ceiling (L5).</p>
         </article>
 
         <article class="feature reveal">
           <div class="icon-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>
           </div>
-          <h3>Plug &amp; play di MT5</h3>
-          <p>Pasang file, izinkan auto-trading, selesai. Panduan langkah demi langkah disertakan untuk pemula.</p>
+          <h3>Manajemen posisi otomatis</h3>
+          <p>Auto CL saat candle selesai menembus garis, Auto TP ke Proximal atau sebelum Opposing Zone, Hard SL 1:1 dikirim ke server broker, plus antrean retry bila close gagal.</p>
         </article>
 
         <article class="feature reveal">
           <div class="icon-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
           </div>
-          <h3>Update &amp; support</h3>
-          <p>Update versi gratis dan grup Telegram untuk tanya jawab seputar instalasi maupun pengaturan EA.</p>
+          <h3>Proteksi harian &amp; news</h3>
+          <p>Stop harian dua arah ±3% dari balance awal hari, filter berita USD high impact ±10 menit, batas spread, dan anti-tumpuk layer per sisi.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Performa ===== -->
+  <section class="perf" id="performa">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Performa Backtest</span>
+        <h2>Diuji 8 bulan di XAUUSD M1, bukan klaim kosong.</h2>
+        <p>Hasil pengujian Januari–Agustus 2026 pada XAUUSD timeframe M1. Semua angka di bawah berasal dari backtest, bukan hasil live.</p>
+      </div>
+
+      <div class="perf-grid">
+        <div class="perf-card hl reveal">
+          <b>+145<em>%</em></b>
+          <span>Net profit</span>
+          <small>+$1.450 dari modal awal $1.000</small>
+        </div>
+        <div class="perf-card reveal">
+          <b>1.65</b>
+          <span>Profit factor</span>
+          <small>Di atas 1.50 sudah tergolong sehat untuk scalping M1</small>
+        </div>
+        <div class="perf-card reveal">
+          <b>64<em>%</em></b>
+          <span>Win rate</span>
+          <small>Rasio trade profit terhadap total trade</small>
+        </div>
+        <div class="perf-card reveal">
+          <b>5.5<em>%</em></b>
+          <span>Max drawdown</span>
+          <small>Bisa berbeda tergantung pengaturan risiko user</small>
+        </div>
+        <div class="perf-card reveal">
+          <b>8<em>bln</em></b>
+          <span>Periode backtest</span>
+          <small>Januari – Agustus 2026</small>
+        </div>
+        <div class="perf-card reveal">
+          <b>$10<em>–</em>$1.000</b>
+          <span>Modal awal uji</span>
+          <small>Atau 1.000 USC untuk akun cent</small>
+        </div>
+      </div>
+
+      <p class="perf-note reveal">
+        <strong style="color:#c3cddb;font-weight:600">Catatan:</strong> hasil backtest
+        tidak menjamin performa live. Drawdown, spread, dan disiplin eksekusi di akun
+        riil bisa berbeda. Uji dulu di akun demo sebelum memakai dana sungguhan.
+      </p>
+
+      <!-- OPSIONAL: tambahkan screenshot laporan backtest setelah file tersedia.
+      <figure class="perf-shot">
+        <img src="assets/backtest-xauusd-m1.jpg" alt="Laporan backtest XAUUSD M1 Januari–Agustus 2026" loading="lazy">
+        <figcaption>Laporan backtest MetaTrader 5 — XAUUSD M1.</figcaption>
+      </figure>
+      -->
+    </div>
+  </section>
+
+  <!-- ===== Alur satu siklus ===== -->
+  <section class="alur" id="alur">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Alur Satu Siklus</span>
+        <h2>Enam langkah dari scan zona sampai jurnal.</h2>
+        <p>Setiap gerbang yang gagal akan menolak entry dengan alert spesifik — bukan diam-diam meneruskan order.</p>
+      </div>
+
+      <div class="alur-grid">
+        <article class="alur-step reveal">
+          <span class="alur-num">01</span>
+          <h3>Indikator scan zona</h3>
+          <p>Setiap candle baru, Zone DBD-RBR memindai struktur PAC dan FDA Base memvalidasi Grade A+. Prioritas: konfluensi ★ BEST, lalu FRESH (T0), baru PAC.</p>
+        </article>
+        <article class="alur-step reveal">
+          <span class="alur-num">02</span>
+          <h3>Snap zona / Auto Follow</h3>
+          <p>Tombol Snap menempelkan Ceiling dan Floor ke batas zona aktif, sehingga struktur PAC (Area, TP, CL, SL) terbentuk otomatis.</p>
+        </article>
+        <article class="alur-step reveal">
+          <span class="alur-num">03</span>
+          <h3>Gerbang izin entry</h3>
+          <p>EA memeriksa news, lebar area (≤ 200 pips &amp; ≤ 20% ATR), stop harian, spread, anti-tumpuk layer, dan status algo trading sebelum mengizinkan order.</p>
+        </article>
+        <article class="alur-step reveal">
+          <span class="alur-num">04</span>
+          <h3>Klik BUY / SELL LIMIT</h3>
+          <p>Paket layer pending order dikirim sesuai harga dan lot di panel. Pengiriman asinkron dengan validasi stops level broker.</p>
+        </article>
+        <article class="alur-step reveal">
+          <span class="alur-num">05</span>
+          <h3>Pengelolaan otomatis</h3>
+          <p>Auto CL saat candle break, Auto TP ke Proximal atau sebelum Opposing Zone, Hard SL 1:1 di server broker, dan retry bila close gagal.</p>
+        </article>
+        <article class="alur-step reveal">
+          <span class="alur-num">06</span>
+          <h3>Siklus selesai + jurnal</h3>
+          <p>Hasil TP / CL / SL dicatat sebagai satu baris jurnal. Evaluasi expectancy, drawdown, dan losing streak setiap 20 siklus.</p>
+        </article>
+      </div>
+
+      <div class="stop-bar reveal">
+        <span><b>Stop harian:</b></span>
+        <span class="pill up">▲ +3% → kunci (emas)</span>
+        <span class="pill dn">▼ −3% → kunci (merah)</span>
+        <span>Sisa PO dihapus · posisi terbuka tetap dikelola · reset rollover server</span>
       </div>
     </div>
   </section>
@@ -730,25 +1104,370 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="kicker">Cara Kerja</span>
-        <h2>Dari checkout ke auto-trading dalam 3 langkah.</h2>
-        <p>Tanpa instalasi rumit. Kalau kamu bisa memasang indikator di MT5, kamu bisa memasang EA ini.</p>
+        <h2>Dari checkout ke chart dalam 3 langkah.</h2>
+        <p>Tanpa instalasi rumit. Kalau kamu bisa memasang indikator di MT5, kamu bisa memasang produk ini.</p>
       </div>
 
       <div class="steps">
         <article class="step reveal">
           <div class="step-num">01</div>
-          <h3>Pilih paket &amp; hubungi kami</h3>
-          <p>Klik paket yang kamu mau, isi form singkat, lalu tim kami konfirmasi pesanan lewat WhatsApp.</p>
+          <h3>Pilih paket &amp; chat admin</h3>
+          <p>Klik paket yang kamu mau, isi form singkat, lalu lanjutkan ke WhatsApp untuk konfirmasi pesanan.</p>
         </article>
         <article class="step reveal">
           <div class="step-num">02</div>
-          <h3>Terima file &amp; akses</h3>
-          <p>Kamu mendapat file EA, panduan PDF, dan undangan grup Telegram setelah pembayaran dikonfirmasi.</p>
+          <h3>Bayar &amp; kirim bukti</h3>
+          <p>Transfer via BCA atau DANA, lalu kirim bukti pembayaran. Admin memverifikasi sebelum file dikirim.</p>
         </article>
         <article class="step reveal">
           <div class="step-num">03</div>
-          <h3>Pasang &amp; aktifkan</h3>
-          <p>Ikuti panduan 5 menit. Butuh bantuan? Tim kami siap memandu sampai EA berjalan di chart XAUUSD.</p>
+          <h3>Terima file &amp; pasang</h3>
+          <p>Kamu mendapat file indikator/EA, set file, dan panduan. Tim membantu sampai produk aktif di chart XAUUSD.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Materi (hanya baca) ===== -->
+  <section class="materi" id="materi">
+    <div class="container">
+      <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+        <span class="kicker">Materi &amp; Alur Sistem</span>
+        <h2>Baca alur kerjanya di sini, tanpa perlu unduh file.</h2>
+        <p>Ringkasan resmi materi Scalp Tools v3: FDA Base v1.71, Zone DBD-RBR v2.03, dan EA v4.01 — aturan, parameter, dan rumusnya.</p>
+        <span class="mreadonly">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          Hanya bisa dibaca di halaman ini — tidak tersedia untuk diunduh
+        </span>
+      </div>
+
+      <div class="mtabs" role="tablist" aria-label="Materi Scalp Tools">
+        <button class="mtab is-active" id="tab-fda" role="tab" aria-selected="true" aria-controls="m-fda" data-tab="m-fda">FDA Base v1.71</button>
+        <button class="mtab" id="tab-zone" role="tab" aria-selected="false" aria-controls="m-zone" data-tab="m-zone" tabindex="-1">Zone DBD-RBR v2.03</button>
+        <button class="mtab" id="tab-ea" role="tab" aria-selected="false" aria-controls="m-ea" data-tab="m-ea" tabindex="-1">EA Scalp Tools v4.01</button>
+        <button class="mtab" id="tab-par" role="tab" aria-selected="false" aria-controls="m-par" data-tab="m-par" tabindex="-1">Parameter &amp; Ketahanan</button>
+        <button class="mtab" id="tab-rules" role="tab" aria-selected="false" aria-controls="m-rules" data-tab="m-rules" tabindex="-1">11 Aturan Inti</button>
+      </div>
+
+      <!-- Panel 1: FDA Base -->
+      <div class="mpanel is-active" id="m-fda" role="tabpanel" aria-labelledby="tab-fda">
+        <p>
+          FDA Base adalah indikator pemindai zona Supply &amp; Demand kualitas tinggi (Grade A+) di
+          MetaTrader 5. Indikator ini bersifat visual dan analitis — tidak mengeksekusi order.
+          Prosesnya dua tahap: memindai seluruh kandidat fisik Leg–Base–Leg, lalu menyaringnya
+          dengan filter tren 4 EMA, posisi terhadap EMA 200, dan konfluensi EMA 9 timeframe lebih tinggi.
+        </p>
+
+        <h3>Alur pemindaian setiap bar baru</h3>
+        <ol class="mflow">
+          <li><b>Cek saklar FDA</b> — membaca status global <code>ST2_FDA_&lt;symbol&gt;</code>. Jika OFF, semua objek dihapus.</li>
+          <li><b>Scan kandidat fisik</b> — mencari struktur Leg–Base–Leg dari bar ke-1 sampai batas lookback maksimal 5.000 bar, termasuk validitas breakout.</li>
+          <li><b>Seleksi Grade A+</b> — menguji kandidat terhadap tren 4 EMA, posisi vs EMA 200, dan keberadaan EMA 9 HTF di dalam zona.</li>
+          <li><b>Gambar &amp; perbarui HUD</b> — 4 garis EMA tren, step-line EMA 9 HTF, kotak zona terpilih, dan status di pojok kanan atas.</li>
+        </ol>
+
+        <h3>Lima syarat mutlak zona Grade A+</h3>
+        <div class="mscroll">
+          <table class="mtable">
+            <thead><tr><th>Syarat</th><th>Aturan teknis</th></tr></thead>
+            <tbody>
+              <tr><td>1. Filter tren 4 EMA</td><td>UPTREND: Close, EMA 20, EMA 50, dan EMA 100 semuanya di atas EMA 200. DOWNTREND: keempatnya di bawah EMA 200. LIBUR: salah satu menyimpang → tidak ada zona Grade A+.</td></tr>
+              <tr><td>2. Struktur Leg–Base–Leg</td><td>Base 1–10 candle dengan body &lt; 50% rentang high–low (dominan ekor). Leg-In dan Leg-Out dominan body, searah, dan body Leg-Out wajib lebih panjang dari Base.</td></tr>
+              <tr><td>3. Breakout &amp; keutuhan zona</td><td>Close Leg-Out harus menembus high (RBR) atau low (DBD) dari 10 candle sebelum Leg-In. Zona hangus bila close menembus garis Distal atau sudah terisi ≥ 99,9%.</td></tr>
+              <tr><td>4. Posisi vs EMA 200</td><td>Zona Buy: garis Proximal di atas EMA 200. Zona Sell: garis Proximal di bawah EMA 200. Maksimal 2 zona per sisi, diurutkan dari yang terdekat ke EMA 200.</td></tr>
+              <tr><td>5. Konfluensi EMA 9 HTF</td><td>Garis EMA 9 timeframe lebih tinggi (bar terakhir yang sudah selesai) wajib berada di antara garis Proximal dan Distal zona.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Penentuan batas zona</h3>
+        <ul>
+          <li><b>RBR (Buy):</b> Proximal = High tertinggi seluruh candle Base. Distal = Low terendah rangkaian Leg-In + Base + Leg-Out.</li>
+          <li><b>DBD (Sell):</b> Proximal = Low terendah seluruh candle Base. Distal = High tertinggi rangkaian Leg-In + Base + Leg-Out.</li>
+        </ul>
+
+        <h3>Pemetaan EMA 9 timeframe lebih tinggi</h3>
+        <div class="mscroll">
+          <table class="mtable">
+            <thead><tr><th>Chart aktif</th><th>EMA 9 rujukan</th><th>Keterangan</th></tr></thead>
+            <tbody>
+              <tr><td>M1</td><td>M15</td><td>Digambar sebagai garis bertangga (step-line) biru.</td></tr>
+              <tr><td>M5 / M15</td><td>H4</td><td>Acuan utama scalping intraday XAUUSD.</td></tr>
+              <tr><td>H1</td><td>D1</td><td>Menyaring zona intraday terhadap momentum harian.</td></tr>
+              <tr><td>H4</td><td>W1</td><td>Menyaring zona swing terhadap momentum mingguan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Zona proyeksi (candle berjalan)</h3>
+        <p>
+          Sebelum candle breakout selesai, indikator bisa menampilkan kotak garis titik-titik abu-abu
+          berlabel <b>FDA PROYEKSI | RBR/DBD | …p (tunggu close)</b>. Fungsinya hanya untuk menyiapkan
+          garis panel dan hitungan lot lebih awal — bukan untuk langsung entry. Jika harga berbalik
+          sebelum candle ditutup, kotak proyeksi hilang otomatis. Jika close valid, zona berubah
+          menjadi kotak permanen: biru untuk RBR, oranye untuk DBD.
+        </p>
+
+        <h3>Efisiensi chart</h3>
+        <ul>
+          <li><b>Bar baru:</b> pemindaian penuh dijalankan sekali setiap candle baru muncul.</li>
+          <li><b>Tick berjalan:</b> posisi zona proyeksi diperbarui maksimal 1× per detik (throttle 1000 ms).</li>
+          <li><b>Timer 2 detik:</b> hanya memperbarui teks HUD. Scan ulang ~10 detik saat pasar sepi, ~30 detik bila data EMA belum siap.</li>
+        </ul>
+      </div>
+
+      <!-- Panel 2: Zone DBD-RBR -->
+      <div class="mpanel" id="m-zone" role="tabpanel" aria-labelledby="tab-zone" hidden>
+        <p>
+          Zone DBD-RBR memindai zona Supply &amp; Demand berbasis strategi Pivot And Control (PAC).
+          Berbeda dari FDA Base, indikator ini tidak dikunci filter tren EMA: ia memindai seluruh
+          struktur PAC di sekitar harga berjalan, menghitung jumlah sentuhan, memvalidasi Control
+          terhadap Pivot, dan memantau Opposing Zone secara real-time.
+        </p>
+
+        <h3>Empat tahap pemindaian</h3>
+        <div class="mscroll">
+          <table class="mtable">
+            <thead><tr><th>Tahap</th><th>Aturan teknis</th></tr></thead>
+            <tbody>
+              <tr><td>1. Deteksi pola fisik</td><td>Base 1–4 candle (batas 1–10) dengan body &lt; 50% range. Batas atas zona = High tertinggi Base, batas bawah = Low terendah Base. Leg-In/Out dominan body, searah, body &gt; rata-rata Base × 1,2, dan close Leg-Out menembus batas Base. Zona tumpang tindih pada sisi sama dilewati.</td></tr>
+              <tr><td>2. Validitas, lebar &amp; control</td><td>Hangus bila close tembus batas jauh (close &gt; High untuk DBD; close &lt; Low untuk RBR) atau zona terisi 100%. Touch dihitung bila harga masuk ≥ 0,1 pips; melebihi 3× → zona disembunyikan. Zona &gt; 200 pips atau &gt; 20% ATR Daily (14) ditolak.</td></tr>
+              <tr><td>3. Seleksi zona terdekat</td><td>Zona Sell hanya diambil bila seluruh kotak berada di atas Bid. Zona Buy hanya bila seluruh kotak berada di bawah Ask. Maksimal 2 zona per sisi.</td></tr>
+              <tr><td>4. Visualisasi &amp; konfluensi</td><td>Dua garis batas + isi kotak lembut + label <b>DBD/RBR | pips | T0..T3 | FRESH/PAC</b>. Bila beririsan dengan kotak FDABASE_BUY/SELL, warna disorot emas dan diberi label <span class="hl">★ BEST 100%</span>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Pivot &amp; Control</h3>
+        <ul>
+          <li><b>Pivot Buy</b> (titik hijau di bawah ekor): candle dengan ekor bawah lebih panjang dari body, lalu dalam 3 candle berikutnya ada minimal 2 candle bullish yang close di atas High candle pivot.</li>
+          <li><b>Pivot Sell</b> (titik merah di atas ekor): candle dengan ekor atas lebih panjang dari body, lalu dalam 3 candle berikutnya ada minimal 2 candle bearish yang close di bawah Low candle pivot.</li>
+          <li><b>Control:</b> zona dinyatakan ber-Control bila ada candle Pivot sah yang menyentuh masuk area zona minimal 0,1 pips.</li>
+        </ul>
+
+        <h3>Opposing Zone (penghalang target)</h3>
+        <ul>
+          <li><b>OPP_TOP</b> — garis pada batas bawah zona Supply/DBD terdekat di atas Ask, menjadi penghalang Buy.</li>
+          <li><b>OPP_BOT</b> — garis pada batas atas zona Demand/RBR terdekat di bawah Bid, menjadi penghalang Sell.</li>
+          <li><b>Konfluensi 1 TF di atas</b> — M1 memindai M5, M5 memindai M15, H1 memindai H4. Bila zona HTF lebih dekat ke harga, zona itulah yang dipakai (label menyertakan nama TF).</li>
+          <li><b>Real-time</b> — saat harga menembus garis penghalang, pemindaian ulang dipicu maksimal 1× per 2 detik tanpa menunggu candle tutup.</li>
+        </ul>
+      </div>
+
+      <!-- Panel 3: EA -->
+      <div class="mpanel" id="m-ea" role="tabpanel" aria-labelledby="tab-ea" hidden>
+        <p>
+          Scalp Tools v4.01 adalah panel eksekusi dan manajemen posisi untuk scalping M1 XAUUSD.
+          EA hanya membaca objek indikator (tidak mengubah atau menghapusnya), lalu mengatur
+          penempatan layer pending order, Cut Loss, Hard Stoploss 1:1, Auto Take Profit, dan
+          pembatasan risiko harian.
+        </p>
+
+        <h3>Sembilan garis PAC</h3>
+        <div class="mscroll">
+          <table class="mtable">
+            <thead><tr><th>Garis</th><th>Posisi</th><th>Fungsi</th></tr></thead>
+            <tbody>
+              <tr><td>Ceiling (Atap)</td><td>Batas atas zona Supply</td><td>Batas distal untuk layer Sell Limit tertinggi.</td></tr>
+              <tr><td>Area Sell</td><td>¼ area atas (atau Proximal bila TA &gt; 200 pips)</td><td>Titik awal Layer 1 Sell; posisi terendah rangkaian layer Sell.</td></tr>
+              <tr><td>Floor (Lantai)</td><td>Batas bawah zona Demand</td><td>Batas distal untuk layer Buy Limit terdalam.</td></tr>
+              <tr><td>Area Buy</td><td>¼ area bawah (atau Proximal bila TA &gt; 200 pips)</td><td>Titik awal Layer 1 Buy; posisi tertinggi rangkaian layer Buy.</td></tr>
+              <tr><td>Take Profit</td><td>Titik tengah Atap–Lantai</td><td>Target profit kolektif untuk kedua sisi.</td></tr>
+              <tr><td>Cut Loss atas &amp; bawah</td><td>20% lebar area di luar Ceiling/Floor</td><td>Batas keluar darurat berbasis struktur; memicu close posisi dan hapus sisa PO.</td></tr>
+              <tr><td>Stoploss Sell &amp; Buy</td><td>Rasio 1:1 terhadap target TP</td><td>Hard SL yang dikirim langsung ke server broker.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Empat mode lot</h3>
+        <div class="mscroll">
+          <table class="mtable">
+            <thead><tr><th>Mode</th><th>Perhitungan</th><th>Karakteristik</th></tr></thead>
+            <tbody>
+              <tr><td>KETAH</td><td>Balance ÷ (Ketahanan × 10)</td><td>Lot dasar dari ketahanan pips, lalu dikali pola pengali tiap layer.</td></tr>
+              <tr><td>%RISK</td><td>Total rugi semua layer sampai SL 1:1 = % equity</td><td>Lot menyesuaikan jarak SL dan jumlah layer; paling aman saat lebar zona berubah.</td></tr>
+              <tr><td>PIPS</td><td>Lot dasar tetap × pola pengali</td><td>Ukuran awal seragam, tidak bergantung persentase balance.</td></tr>
+              <tr><td>FIXED</td><td>Lot identik di setiap layer</td><td>Pengali otomatis nonaktif.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Klasifikasi lebar zona</h3>
+        <div class="mscroll">
+          <table class="mtable">
+            <thead><tr><th>Kategori</th><th>Rentang</th><th>Catatan</th></tr></thead>
+            <tbody>
+              <tr><td>RAPAT</td><td>&lt; 20 pips</td><td>Cocok untuk M1 cepat, tapi rentan sapuan wick.</td></tr>
+              <tr><td>IDEAL</td><td>20 – 49,9 pips</td><td>Rentang optimal untuk penyebaran multi-layer M1 XAUUSD.</td></tr>
+              <tr><td>NORMAL</td><td>50 – 200 pips</td><td>Zona menengah; sesuaikan jarak SL dan ketahanan lot.</td></tr>
+              <tr><td>LEBAR</td><td>&gt; 200 pips atau &gt; 20% ATR D1</td><td>Terlalu luas untuk scalping M1 — entry diblokir.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Manajemen risiko otomatis</h3>
+        <ul>
+          <li><b>Cut Loss berbasis struktur</b> — mode 0 (close candle) atau mode 1 (wick, default) pada candle selesai.</li>
+          <li><b>Retry queue</b> — bila close posisi atau hapus PO gagal karena requote, perintah diulang otomatis (2 detik × 30).</li>
+          <li><b>Hard SL 1:1</b> — aktif bawaan v4, batas kerugian keras di server broker meski terminal terputus.</li>
+          <li><b>Auto TP ke Proximal</b> — setelah semua layer terjemput, TP bergeser ke L1 untuk keluar di pantulan awal.</li>
+          <li><b>OZ TP</b> — TP diletakkan sebelum zona lawan terdekat dengan buffer 3 pips dan pengaman BEP ±2 pips.</li>
+          <li><b>Auto TP berhenti</b> bila trader menggeser garis TP secara manual.</li>
+        </ul>
+
+        <h3>Proteksi harian</h3>
+        <ul>
+          <li><b>Stop harian dua arah</b> — P/L = realized + floating vs balance awal hari. ≥ +3% → kunci emas; ≤ −3% → kunci merah (tidak bisa dibuka lewat panel). Sisa PO dihapus, posisi terbuka tetap dikelola, reset saat rollover server.</li>
+          <li><b>Filter news</b> — feed high impact dengan filter mata uang USD, window ±10 menit sebelum/sesudah rilis.</li>
+          <li><b>Filter spread</b> — eksekusi ditahan bila spread melebihi batas (saran 60 point untuk XAUUSD).</li>
+          <li><b>Anti-tumpuk layer</b> — menolak paket baru di sisi yang masih punya pending order atau posisi aktif.</li>
+        </ul>
+      </div>
+
+      <!-- Panel 4: Parameter -->
+      <div class="mpanel" id="m-par" role="tabpanel" aria-labelledby="tab-par" hidden>
+        <p>
+          Nilai di bawah adalah default resmi EA v4.01. Jangan menaikkan batas lebar area atau
+          mematikan filter hanya untuk mengejar entry.
+        </p>
+
+        <h3>Parameter utama</h3>
+        <div class="mscroll">
+          <table class="mtable">
+            <thead><tr><th>Parameter</th><th>Default</th><th>Fungsi</th></tr></thead>
+            <tbody>
+              <tr><td>InpMagic</td><td>20261114</td><td>Identitas order EA agar tidak bentrok dengan trade manual.</td></tr>
+              <tr><td>InpJarakPips</td><td>30</td><td>Jarak awal Area dari harga (Bid ± 30 pips saat pertama pasang).</td></tr>
+              <tr><td>InpLebarPips</td><td>60</td><td>Lebar awal per sisi; TA awal = 2 × 60 pips.</td></tr>
+              <tr><td>InpCLPersen</td><td>20</td><td>Jarak CL di luar zona, dalam % TA. Saran 15–25%.</td></tr>
+              <tr><td>InpLot</td><td>0.05</td><td>Lot dasar untuk mode FIXED / PIPS.</td></tr>
+              <tr><td>InpRisk</td><td>1.0</td><td>% risiko equity untuk mode %RISK.</td></tr>
+              <tr><td>InpLayers</td><td>5</td><td>Jumlah layer (3–6 ideal, maksimal 10).</td></tr>
+              <tr><td>InpPola</td><td>1,1,1,2,2</td><td>Pengali lot per layer; total 7× lot dasar.</td></tr>
+              <tr><td>InpLotKetahanan</td><td>5000</td><td>Pembagi mode KETAH (pilih tier sesuai balance).</td></tr>
+              <tr><td>InpMaxPips</td><td>200</td><td>Batas lebar area; di atas nilai ini entry diblokir.</td></tr>
+              <tr><td>InpTargetHarianPct</td><td>3.0</td><td>Target profit harian %. 0 = mati.</td></tr>
+              <tr><td>InpMaxLossHarianPct</td><td>3.0</td><td>Batas rugi harian %. 0 = mati.</td></tr>
+              <tr><td>InpMaxSpreadPoints</td><td>0</td><td>Batas spread; 0 = mati. Saran 60 untuk gold.</td></tr>
+              <tr><td>InpNewsBeforeMin / AfterMin</td><td>10 / 10</td><td>Window blokir news sebelum/sesudah rilis.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Tier ketahanan</h3>
+        <div class="mscroll">
+          <table class="mtable">
+            <thead><tr><th>Tier</th><th>Gaya</th><th>Contoh balance → lot dasar (total 5 layer)</th></tr></thead>
+            <tbody>
+              <tr><td>5.000</td><td>Agresif</td><td>$1.000 → 0,02 (total 0,14)</td></tr>
+              <tr><td>10.000</td><td>Moderat-agresif</td><td>$1.000 → 0,01 (total 0,07)</td></tr>
+              <tr><td>50.000</td><td>Moderat-konservatif</td><td>$5.000 → 0,01 (total 0,07)</td></tr>
+              <tr><td>100.000</td><td>Konservatif</td><td>$10.000 → 0,01 (total 0,07)</td></tr>
+              <tr><td>150.000</td><td>Sangat konservatif</td><td>$15.000 → 0,01 (total 0,07)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mnote">
+          <b>Penting:</b> label ketahanan adalah per unit dasar. Dengan pola 7×, ketahanan efektif akun
+          ≈ label ÷ 7. Bila Balance ÷ (K × 10) &lt; 0,005, lot dipaksa minimum broker 0,01 sehingga
+          lebih agresif dari label.
+        </p>
+
+        <h3>Rumus</h3>
+        <ul>
+          <li><b>Pip</b> = _Point × 10 (cek digits broker — FX 5 digit / gold 2 digit).</li>
+          <li><b>TA</b> = Ceiling − Floor.</li>
+          <li><b>AreaSell</b> = Ceiling − 0,25·TA &nbsp;|&nbsp; <b>AreaBuy</b> = Floor + 0,25·TA.</li>
+          <li><b>TP</b> = (Ceiling + Floor) / 2.</li>
+          <li><b>CL</b> = batas ± (CL%/100)·TA.</li>
+          <li><b>SL Buy</b> = CLb − (AreaBuy − CLb) &nbsp;|&nbsp; <b>SL Sell</b> = CLa + (CLa − AreaSell).</li>
+          <li><b>Harga layer i</b>: BUY = AreaBuy − i·step, SELL = AreaSell + i·step, step = (top − bot)/(layers − 1).</li>
+          <li><b>Lot KETAH</b> = NormalLot(Balance ÷ (K × 10)) × pola[i].</li>
+          <li><b>Lot %RISK</b> = (Equity × Risk%/100) ÷ Σ(pola[i] × jarakSL/tickSize × tickValue).</li>
+          <li><b>Stop harian %</b> = (realized + floating) ÷ balance awal hari × 100.</li>
+          <li><b>Ketahanan efektif</b> = Balance ÷ (TotalLot × 10) pips ≈ label ÷ 7.</li>
+        </ul>
+
+        <h3>Checklist harian</h3>
+        <ol class="mflow">
+          <li>Cek lampu sinyal: hijau/kuning wajar. <b>MERAH</b> (news / LEBAR / stop harian) = tidak entry.</li>
+          <li>Cek tren FDA dan zona; utamakan ★ BEST atau FRESH, area 20–100 pips.</li>
+          <li>Pastikan Hard SL ON, CL Hapus PO ON, dan Target Harian ON.</li>
+          <li>Satu entry = satu baris jurnal, termasuk yang rugi. Jangan intervensi kecuali darurat (catat alasannya).</li>
+          <li>Bar emas (+target) atau merah (−batas) = berhenti hari itu. Reset saat rollover server.</li>
+          <li>Review setiap 20 siklus: expectancy, drawdown, losing streak, dan kondisi market.</li>
+          <li>Lulus demo 60–100 siklus sebelum live. Mulai lot mikro 0,01 dengan risiko ≤ 1%.</li>
+        </ol>
+      </div>
+
+      <!-- Panel 5: Aturan -->
+      <div class="mpanel" id="m-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+        <p>Sebelas aturan inti yang menjadi dasar seluruh keputusan di dalam sistem.</p>
+        <div class="mscroll">
+          <table class="mtable">
+            <thead><tr><th>No</th><th>Aturan</th><th>Isi</th></tr></thead>
+            <tbody>
+              <tr><td>R1</td><td>Arah &amp; trend FDA</td><td>UPTREND (Close[1] dan EMA 20/50/100 &gt; EMA 200) → prioritas BUY. DOWNTREND → SELL. LIBUR → tidak ada zona Grade A+.</td></tr>
+              <tr><td>R2</td><td>Kualitas zona</td><td>Leg dominan body (&gt; 50% range) dan &gt; rata-rata base × rasio. Base dominan ekor. Close Leg-Out menembus range base. Hangus bila close tembus distal, terisi 100%, atau disentuh &gt; 3×. Konfluensi PAC ∩ FDA = ★ BEST; FRESH (T0) &gt; PAC.</td></tr>
+              <tr><td>R3</td><td>Lebar area</td><td>&lt; 20p RAPAT (1–2 layer) · 20–49,9p IDEAL (3–6) · 50–200p NORMAL · &gt; 200p atau &gt; 20% ATR D1 = LEBAR → entry diblokir.</td></tr>
+              <tr><td>R4</td><td>Struktur PAC</td><td>Area = ¼ TA · TP = tengah · CL = ±20% TA · SL 1:1 = cermin entry terhadap CL. TA &gt; 200p → Area = proximal zona.</td></tr>
+              <tr><td>R5</td><td>Layer PO</td><td>L1 proximal → L-N distal, jarak rata. Lot = dasar × pola. Layer yang terlewati atau stops terlalu dekat dilewati. Anti-tumpuk v4.</td></tr>
+              <tr><td>R6</td><td>Auto Cut Loss</td><td>Candle selesai close (mode 0) atau wick (mode 1, default) melewati CL → tutup sisi itu. Dua sisi independen. CL Hapus PO ON = sisa PO dihapus.</td></tr>
+              <tr><td>R7</td><td>Hard SL</td><td>ON default v4: SL 1:1 di broker untuk semua posisi dan PO. Toggle menerapkan/menghapus ke tiket berjalan. OFF = hanya Auto CL (risiko bila terminal mati).</td></tr>
+              <tr><td>R8</td><td>Auto TP</td><td>Distal terjemput semua → TP ke L1. OZ valid di depan harga → TP = proximal − buffer dengan pengaman BEP ±2p. Dua sisi aktif → skip. TP digeser manual → Auto TP menyerah sisa siklus.</td></tr>
+              <tr><td>R9</td><td>Filter news</td><td>Feed high impact + manual. Window ±10 menit (input). InpNewsBlokir true = entry ditolak dalam window.</td></tr>
+              <tr><td>R10</td><td>Stop harian dua arah</td><td>P/L = realized + floating hari ini, basis balance awal hari. ≥ +target% → kunci emas. ≤ −batas% → kunci merah. Sisa PO dihapus, posisi terbuka tetap dikelola, reset rollover server.</td></tr>
+              <tr><td>R11</td><td>Filter spread</td><td>InpMaxSpreadPoints &gt; 0 dan spread melebihi batas → entry ditunda (0 = mati; XAUUSD saran 60).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mnote">
+          <b>Catatan risiko:</b> R:R bawaan ≈ 0,58:1 terhadap SL dan ≈ 1,15:1 terhadap CL, sehingga
+          sistem bergantung pada win rate sekitar 47–50%. Wajib forward test berjurnal sebelum
+          menaikkan ukuran lot.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Testimoni =====
+       Bagian ini sengaja disembunyikan (atribut hidden) karena testimoni asli
+       belum tersedia. Isi 3 kartu di bawah dengan testimoni yang benar-benar
+       kamu terima, lalu hapus atribut hidden. Jangan mengarang testimoni. -->
+  <section class="testi-section" id="testimoni" hidden>
+    <div class="container">
+      <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+        <span class="kicker">Testimoni</span>
+        <h2>Kata mereka yang sudah memakai.</h2>
+        <p>Cerita singkat dari user Veltera ScalpTools.</p>
+      </div>
+
+      <div class="testi-grid">
+        <article class="testi reveal">
+          <p class="quote">“[Kutipan testimoni asli — tulis 2–3 kalimat tentang pengalaman memakai produk.]”</p>
+          <span class="result">[Hasil opsional, mis. +12% dalam 3 minggu]</span>
+          <div class="who">
+            <span class="avatar">A</span>
+            <span><b>[Nama]</b><small>[Kota]</small></span>
+          </div>
+        </article>
+
+        <article class="testi reveal">
+          <p class="quote">“[Kutipan testimoni asli — tulis 2–3 kalimat tentang pengalaman memakai produk.]”</p>
+          <span class="result">[Hasil opsional]</span>
+          <div class="who">
+            <span class="avatar">B</span>
+            <span><b>[Nama]</b><small>[Kota]</small></span>
+          </div>
+        </article>
+
+        <article class="testi reveal">
+          <p class="quote">“[Kutipan testimoni asli — tulis 2–3 kalimat tentang pengalaman memakai produk.]”</p>
+          <span class="result">[Hasil opsional]</span>
+          <div class="who">
+            <span class="avatar">C</span>
+            <span><b>[Nama]</b><small>[Kota]</small></span>
+          </div>
         </article>
       </div>
     </div>
@@ -759,70 +1478,115 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="kicker">Harga Lisensi</span>
-        <h2>Pilih paket yang sesuai gaya trading-mu.</h2>
-        <p>Semua paket termasuk panduan setup, akses grup support, dan update versi selama masa lisensi.</p>
+        <h2>Tiga paket, akses seumur hidup.</h2>
+        <p>Semua paket sekali bayar, update gratis tanpa batas waktu, dan sudah termasuk panduan penggunaan.</p>
       </div>
 
       <!-- GANTI: harga, isi fitur, dan masa aktif di bawah ini -->
       <div class="plans">
         <article class="plan reveal">
-          <h3>Starter</h3>
-          <p class="plan-sub">Cocok untuk mencoba sistem</p>
+          <h3>T0 Tools</h3>
+          <p class="plan-sub">Base Grade 100% • zona entry &amp; follow trend</p>
           <div class="price">
-            <span class="cur">Rp</span><span class="num">499.000</span>
+            <span class="cur">Rp</span><span class="num">999.000</span>
           </div>
-          <div class="per">per bulan</div>
+          <div class="per">sekali bayar • akses seumur hidup</div>
 
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>1 akun MT5</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Semua fitur inti</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Panduan setup PDF</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Support grup Telegram</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Indikator T0 Tools (Grade 100%)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Zona entry &amp; sinyal follow trend</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Timeframe M1 &amp; M5</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Akun MT5 tidak terbatas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Update gratis tanpa batas</li>
           </ul>
 
-          <button class="btn btn-ghost btn-block" data-plan="Starter">Pilih Starter</button>
-        </article>
-
-        <article class="plan featured reveal">
-          <span class="plan-badge">Paling Populer</span>
-          <h3>Pro</h3>
-          <p class="plan-sub">Pilihan mayoritas trader</p>
-          <div class="price">
-            <span class="cur">Rp</span><span class="num">1.199.000</span>
-          </div>
-          <div class="per">per 3 bulan</div>
-          <span class="save">Hemat 20% vs paket bulanan</span>
-
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>2 akun MT5</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Semua fitur inti</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Panduan setup PDF + video</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Prioritas support</li>
-          </ul>
-
-          <button class="btn btn-primary btn-block" data-plan="Pro">Pilih Pro</button>
+          <button class="btn btn-ghost btn-block" data-plan="T0 Tools">Pilih T0 Tools</button>
         </article>
 
         <article class="plan reveal">
-          <h3>Lifetime</h3>
-          <p class="plan-sub">Sekali bayar, tanpa perpanjangan</p>
+          <h3>Base DBD &amp; RBR</h3>
+          <p class="plan-sub">Untuk pembaca base control &amp; pivot</p>
           <div class="price">
-            <span class="cur">Rp</span><span class="num">2.499.000</span>
+            <span class="cur">Rp</span><span class="num">1.399.000</span>
           </div>
-          <div class="per">sekali bayar</div>
+          <div class="per">sekali bayar • akses seumur hidup</div>
 
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>3 akun MT5</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Semua fitur inti</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Update seumur hidup</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Sesi setup 1-on-1</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Indikator Base DBD &amp; RBR</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Base control &amp; pivot valid</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Zona entry T0 Tools</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Akun MT5 tidak terbatas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Update gratis tanpa batas</li>
           </ul>
 
-          <button class="btn btn-ghost btn-block" data-plan="Lifetime">Pilih Lifetime</button>
+          <button class="btn btn-ghost btn-block" data-plan="Base DBD &amp; RBR">Pilih Base DBD &amp; RBR</button>
+        </article>
+
+        <article class="plan featured reveal">
+          <span class="plan-badge">Paket Lengkap</span>
+          <h3>Scalp Tools v3</h3>
+          <p class="plan-sub">Indikator + EA semi-manual</p>
+          <div class="price">
+            <span class="cur">Rp</span><span class="num">3.000.000</span>
+            <span class="price-old">4.500.000</span>
+          </div>
+          <div class="per">sekali bayar • akses seumur hidup</div>
+          <span class="save">Hemat 33% — promo sampai 31 Des 2026</span>
+
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>T0 Tools + Base DBD &amp; RBR</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>PAC &amp; Swing Trend M15/H1</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>EA semi-manual</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Maksimal 4 akun MT5</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Update &amp; panduan materi</li>
+          </ul>
+
+          <button class="btn btn-primary btn-block" data-plan="Scalp Tools v3">Pilih Scalp Tools v3</button>
         </article>
       </div>
 
-      <p class="price-note">Harga perkenalan. Pembayaran dikonfirmasi manual oleh tim sebelum lisensi dikirim.</p>
+      <div class="deliver reveal">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          <span>File indikator / EA <b>(.ex5)</b> sesuai paket</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+          <span>Set file siap pakai untuk MT5</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20v12H2z"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+          <span>PDF panduan &amp; materi penggunaan</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+          <span>Bantuan instalasi via WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="order-info reveal">
+        <div class="info-card">
+          <h3>Pembayaran</h3>
+          <p>Transfer bank atau e-wallet, lalu kirim bukti ke WhatsApp admin untuk diverifikasi.</p>
+          <ul class="kv">
+            <li><span>BCA</span><b>2991062221</b><small>a.n. Dede Andi Maulana</small></li>
+            <li><span>DANA</span><b>085141611971</b><small>a.n. Rina Maryana Arum</small></li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Lisensi &amp; syarat teknis</h3>
+          <p>Semua paket berjalan di MetaTrader 5 untuk XAUUSD.</p>
+          <ul class="kv">
+            <li><span>Aktivasi</span><b>Per akun MT5</b><small>pindah akun tidak terbatas</small></li>
+            <li><span>Broker</span><b>HFM &amp; Exness</b><small>akun Cent atau USD</small></li>
+            <li><span>Timeframe</span><b>M1 / M5</b><small>bias arah M15 &amp; H1</small></li>
+            <li><span>Update</span><b>Tanpa batas</b><small>gratis selama produk aktif</small></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="price-note">Harga promo berlaku sampai 31 Desember 2026. Pembayaran diverifikasi manual sebelum file dan akses dikirim.</p>
     </div>
   </section>
 
@@ -841,7 +1605,7 @@
           </li>
           <li>
             <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
-            <span>Panduan setup PDF + video<small>Langkah demi langkah, dari unduh sampai EA aktif.</small></span>
+            <span>Panduan &amp; materi<small>File indikator/EA, set file, dan panduan penggunaan.</small></span>
           </li>
           <li>
             <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
@@ -849,7 +1613,7 @@
           </li>
           <li>
             <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
-            <span>Garansi bantuan sampai aktif<small>Kami dampingi sampai EA berjalan di chart kamu.</small></span>
+            <span>Garansi bantuan sampai aktif<small>Kami dampingi sampai produk berjalan di chart kamu.</small></span>
           </li>
         </ul>
       </div>
@@ -879,9 +1643,9 @@
               <label for="paket">Paket <span class="req">*</span></label>
               <select id="paket" name="paket" required>
                 <option value="" disabled selected>Pilih paket</option>
-                <option value="Starter">Starter — 1 bulan</option>
-                <option value="Pro">Pro — 3 bulan</option>
-                <option value="Lifetime">Lifetime</option>
+                <option value="T0 Tools">T0 Tools — Rp 999.000</option>
+                <option value="Base DBD &amp; RBR">Base DBD &amp; RBR — Rp 1.399.000</option>
+                <option value="Scalp Tools v3">Scalp Tools v3 — Rp 3.000.000</option>
               </select>
             </div>
           </div>
@@ -906,7 +1670,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15L2 22l5.15-1.5A9.9 9.9 0 1 0 12.04 2Zm5.77 14.1c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.55c.18 0 .42-.07.65.5.24.58.8 2 .87 2.14.07.15.12.32.02.51-.1.2-.15.32-.3.5-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.6 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
           </button>
 
-          <p class="form-foot">Dengan mengirim form, kamu setuju dihubungi oleh tim Scalp Pro Tools melalui WhatsApp.</p>
+          <p class="form-foot">Dengan mengirim form, kamu setuju dihubungi oleh tim Veltera ScalpTools melalui WhatsApp.</p>
         </form>
       </div>
     </div>
@@ -923,33 +1687,58 @@
 
       <div class="faq reveal">
         <details open>
-          <summary>Apakah Scalp Pro Tools menjamin profit?<span class="plus">+</span></summary>
-          <div class="answer"><p>Tidak. EA ini adalah alat bantu eksekusi, bukan jaminan hasil. Trading XAUUSD memiliki risiko tinggi dan hasil bisa berbeda tergantung kondisi market, modal, serta pengaturan risiko.</p></div>
+          <summary>Apakah Veltera ScalpTools menjamin profit?<span class="plus">+</span></summary>
+          <div class="answer"><p>Tidak. Produk ini adalah alat bantu analisa dan eksekusi, bukan jaminan hasil. Trading XAUUSD memiliki risiko tinggi dan hasil bisa berbeda tergantung kondisi market, modal, serta pengaturan risiko.</p></div>
         </details>
 
         <details>
-          <summary>Broker apa saja yang didukung?<span class="plus">+</span></summary>
-          <div class="answer"><p>EA berjalan di MetaTrader 5 dan bisa dipasang di akun MT5 mana pun. Untuk hasil yang lebih stabil, gunakan broker dengan spread rendah dan eksekusi cepat, terutama untuk XAUUSD.</p></div>
+          <summary>Apa bedanya paket indikator dan Scalp Tools v3?<span class="plus">+</span></summary>
+          <div class="answer"><p>Paket T0 Tools dan Base DBD &amp; RBR berisi indikator untuk membaca area entry. Paket Scalp Tools v3 menggabungkan T0 Tools, Base DBD &amp; RBR, PAC &amp; Swing Trend, plus EA semi-manual untuk 4 akun MT5.</p></div>
+        </details>
+
+        <details>
+          <summary>Apa saja yang saya terima setelah pembayaran?<span class="plus">+</span></summary>
+          <div class="answer"><p>File indikator/EA (.ex5) sesuai paket, set file siap pakai untuk MT5, panduan penggunaan, serta akses bantuan instalasi lewat WhatsApp. File dikirim dalam format PDF/PNG/JPG setelah pembayaran diverifikasi. Ringkasan materi dan parameter juga bisa dibaca langsung di bagian <a href="#materi" style="color:var(--mint)">Materi &amp; Alur Sistem</a> pada halaman ini.</p></div>
+        </details>
+
+        <details>
+          <summary>Apakah materi di halaman ini bisa diunduh?<span class="plus">+</span></summary>
+          <div class="answer"><p>Tidak. Materi ditampilkan sebagai teks yang bisa dibaca langsung di halaman ini — tidak ada file PDF yang disediakan untuk diunduh, disalin, atau dicetak. Materi lengkap dalam format file hanya dikirim ke pembeli setelah pembayaran diverifikasi.</p></div>
+        </details>
+
+        <details>
+          <summary>Apa arti label ★ BEST pada zona?<span class="plus">+</span></summary>
+          <div class="answer"><p>★ BEST menandai zona yang lolos dua filter sekaligus: zona PAC dari Zone DBD-RBR beririsan harga dan waktu dengan zona Grade A+ dari FDA Base. Zona seperti ini disorot emas dan diprioritaskan di atas zona FRESH (T0) maupun PAC biasa.</p></div>
+        </details>
+
+        <details>
+          <summary>Broker dan tipe akun apa yang didukung?<span class="plus">+</span></summary>
+          <div class="answer"><p>Produk berjalan di MetaTrader 5. HFM dan Exness direkomendasikan, tetapi broker MT5 lain tetap bisa dipakai. Akun Cent maupun USD didukung, dengan modal menyesuaikan ketentuan broker.</p></div>
         </details>
 
         <details>
           <summary>Berapa modal minimal yang disarankan?<span class="plus">+</span></summary>
-          <div class="answer"><p>Disarankan mulai dari $500–$1.000 dengan risiko 1% per trade agar perhitungan lot tetap wajar. Kamu tetap bisa mencoba di akun demo tanpa risiko.</p></div>
+          <div class="answer"><p>Backtest pada halaman ini memakai modal $10–$1.000 (atau 1.000 USC untuk akun cent). Untuk akun riil, sesuaikan dengan broker dan aturan risiko yang ada di materi panduan.</p></div>
         </details>
 
         <details>
           <summary>Bisa dipakai di akun demo?<span class="plus">+</span></summary>
-          <div class="answer"><p>Bisa, dan sangat disarankan. Jalankan di demo minimal 1–2 minggu untuk melihat cara kerja EA sebelum memakai dana sungguhan.</p></div>
+          <div class="answer"><p>Bisa, dan sangat disarankan. Jalankan di demo minimal 1–2 minggu untuk memahami cara kerja indikator dan EA sebelum memakai dana sungguhan.</p></div>
         </details>
 
         <details>
           <summary>Berapa akun yang bisa memakai satu lisensi?<span class="plus">+</span></summary>
-          <div class="answer"><p>Tergantung paket: Starter 1 akun, Pro 2 akun, dan Lifetime 3 akun. Butuh lebih banyak akun? Hubungi kami untuk penawaran tambahan.</p></div>
+          <div class="answer"><p>Paket T0 Tools dan Base DBD &amp; RBR tidak membatasi jumlah akun. Paket Scalp Tools v3 mencakup 4 akun MT5. Pindah akun tidak dikenakan batas.</p></div>
         </details>
 
         <details>
-          <summary>Bagaimana cara mendapatkan update?<span class="plus">+</span></summary>
-          <div class="answer"><p>Update versi dibagikan melalui grup Telegram member dan portal lisensi. Selama masa lisensi aktif, kamu tidak dikenakan biaya tambahan untuk update.</p></div>
+          <summary>Bagaimana update dan dukungannya?<span class="plus">+</span></summary>
+          <div class="answer"><p>Update versi gratis tanpa batas waktu. Kamu juga mendapat panduan penggunaan dan bantuan instalasi lewat WhatsApp admin.</p></div>
+        </details>
+
+        <details>
+          <summary>Apakah ada kebijakan refund?<span class="plus">+</span></summary>
+          <div class="answer"><p>Karena produk digital, pesanan yang sudah dikirim tidak dapat dibatalkan. Jika file atau lisensi gagal diaktifkan, hubungi WhatsApp kami — tim akan membantu sampai berhasil atau mengembalikan dana sesuai kesepakatan.</p></div>
         </details>
       </div>
     </div>
@@ -965,15 +1754,18 @@
           <span class="logo-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/></svg>
           </span>
-          <span>Scalp Pro <small>Tools • EA MT5</small></span>
+          <span>Veltera ScalpTools <small>Indicator &amp; EA • MT5</small></span>
         </a>
-        <p>EA scalping XAUUSD dengan aturan eksekusi dan manajemen risiko yang jelas. Dibangun untuk trader yang ingin disiplin, bukan sekadar ikut tren.</p>
+        <p>Indikator zona, base DBD &amp; RBR, PAC &amp; Swing Trend, dan EA semi-manual untuk scalping XAUUSD di MetaTrader 5.</p>
       </div>
 
       <div class="foot-col">
         <h3>Produk</h3>
         <a href="#fitur">Fitur</a>
+        <a href="#performa">Performa</a>
+        <a href="#alur">Alur Siklus</a>
         <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#materi">Materi &amp; Parameter</a>
         <a href="#harga">Harga</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -988,9 +1780,14 @@
 
       <div class="foot-col">
         <h3>Kontak</h3>
-        <a href="#" id="waLink">WhatsApp</a>
-        <a href="mailto:hello@example.com">hello@example.com</a>
-        <a href="#daftar">Jam kerja 09.00–17.00 WIB</a>
+        <a href="#" id="waLink">WhatsApp admin</a>
+        <a href="mailto:vipotcontrol@gmail.com">vipotcontrol@gmail.com</a>
+        <a href="#daftar">Balasan 09.00–17.00 WIB</a>
+        <!-- Tambahkan setelah akun resmi tersedia:
+        <a href="https://instagram.com/USERNAME" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@USERNAME" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://youtube.com/@USERNAME" target="_blank" rel="noopener">YouTube</a>
+        -->
       </div>
     </div>
 
@@ -999,7 +1796,7 @@
     </div>
 
     <div class="foot-bottom">
-      <span>© <span id="year">2026</span> Scalp Pro Tools. Semua hak dilindungi.</span>
+      <span>© <span id="year">2026</span> Veltera ScalpTools. Semua hak dilindungi.</span>
       <span>Dibuat untuk MetaTrader 5.</span>
     </div>
   </div>
@@ -1012,8 +1809,8 @@
 
 <!-- ===== Mobile CTA ===== -->
 <div class="mobile-cta">
-  <div class="mc-price">Mulai dari<b>Rp 499.000</b></div>
-  <a class="btn btn-primary" href="#harga">Ambil Lisensi</a>
+  <div class="mc-price">Mulai dari<b>Rp 999.000</b></div>
+  <a class="btn btn-primary" href="#harga">Ambil Akses</a>
 </div>
 
 <script>
@@ -1028,7 +1825,7 @@
   const WA_NUMBER = "6285189117408";
 
   const PLACEHOLDER_WA = "6281234567890";
-  const BRAND = "Scalp Pro Tools";
+  const BRAND = "Veltera ScalpTools";
 
   const $ = (sel) => document.querySelector(sel);
 
@@ -1055,7 +1852,7 @@
   /* ---------- Countdown promo ---------- */
   const clock = $("#clock");
   // GANTI tanggal berakhirnya promo di sini
-  const promoEnd = new Date("2026-11-30T23:59:59+07:00").getTime();
+  const promoEnd = new Date("2026-12-31T23:59:59+07:00").getTime();
   const pad = (n) => String(n).padStart(2, "0");
 
   function tick() {
@@ -1084,6 +1881,77 @@
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- Menu mobile ---------- */
+  const burger = $("#navBurger");
+  const navLinks = $("#navLinks");
+
+  function setMenu(open) {
+    if (!nav || !burger) return;
+    nav.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  }
+
+  if (burger) {
+    burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  }
+  if (navLinks) {
+    navLinks.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setMenu(false);
+    });
+  }
+  document.addEventListener("click", (e) => {
+    if (nav && nav.classList.contains("open") && !nav.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenu(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1020) setMenu(false);
+  });
+
+  /* ---------- Materi: tab & mode baca saja ---------- */
+  const mtabs = [...document.querySelectorAll(".mtab")];
+  const mpanels = [...document.querySelectorAll(".mpanel")];
+
+  function openMateriTab(tab) {
+    mtabs.forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    mpanels.forEach((p) => {
+      const on = p.id === tab.dataset.tab;
+      p.classList.toggle("is-active", on);
+      if (on) p.removeAttribute("hidden");
+      else p.setAttribute("hidden", "");
+    });
+  }
+
+  mtabs.forEach((tab) => {
+    tab.addEventListener("click", () => openMateriTab(tab));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const i = mtabs.indexOf(tab);
+      const next = mtabs[(i + (e.key === "ArrowRight" ? 1 : mtabs.length - 1)) % mtabs.length];
+      next.focus();
+      openMateriTab(next);
+    });
+  });
+
+  /* Materi hanya untuk dibaca: tanpa unduh, tanpa klik kanan, tanpa salin */
+  const materiEl = document.getElementById("materi");
+  if (materiEl) {
+    materiEl.addEventListener("contextmenu", (e) => e.preventDefault());
+    materiEl.addEventListener("dragstart", (e) => e.preventDefault());
+    materiEl.addEventListener("copy", (e) => {
+      const sel = document.getSelection();
+      if (sel && sel.toString().trim()) e.preventDefault();
+    });
+  }
 
   /* ---------- Animasi reveal ---------- */
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
