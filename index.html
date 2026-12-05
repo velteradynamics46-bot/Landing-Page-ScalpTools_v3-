@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veltera ScalpTools — Indikator &amp; EA Scalping XAUUSD MT5</title>
-<meta name="description" content="Veltera ScalpTools: zona entry T0 Tools, base DBD &amp; RBR, PAC &amp; Swing Trend M15/H1, dan EA semi-manual untuk scalping XAUUSD di MetaTrader 5.">
+<meta name="description" content="Veltera ScalpTools: zona entry FDA Base, base DBD &amp; RBR, PAC &amp; Swing Trend M15/H1, dan EA semi-manual untuk scalping XAUUSD di MetaTrader 5.">
 <meta name="theme-color" content="#06080d">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://landing-page-scalptoolsv3.vercel.app/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://landing-page-scalptoolsv3.vercel.app/">
 <meta property="og:title" content="Veltera ScalpTools — Scalping Gold dengan zona entry yang jelas">
-<meta property="og:description" content="Indikator zona + EA semi-manual untuk XAUUSD. M1/M5 untuk eksekusi, PAC &amp; Swing Trend M15/H1 untuk bias. Backtest 8 bulan: PF 1.65, WR 64%, DD 5.5%.">
+<meta property="og:description" content="Indikator zona + EA semi-manual untuk XAUUSD. Laporan akun real 3 Des 2026: net +$46,64, PF 6,24, WR 80%, DD 0,34%.">
 <!-- Tambahkan setelah gambar OG tersedia di folder assets/:
      <meta property="og:image" content="https://domain-kamu.com/assets/og-veltera.jpg">
      <meta name="twitter:card" content="summary_large_image"> -->
@@ -28,13 +28,13 @@
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Veltera ScalpTools",
-  "description": "Paket indikator dan EA semi-manual untuk scalping XAUUSD di MetaTrader 5: zona entry T0 Tools, base DBD & RBR, serta PAC & Swing Trend M15/H1.",
+  "description": "Paket indikator dan EA semi-manual untuk scalping XAUUSD di MetaTrader 5: zona entry FDA Base, base DBD & RBR, serta PAC & Swing Trend M15/H1.",
   "brand": { "@type": "Brand", "name": "Veltera ScalpTools" },
   "category": "Trading Tools",
   "offers": [
-    { "@type": "Offer", "name": "T0 Tools", "price": "999000", "priceCurrency": "IDR", "availability": "https://schema.org/InStock" },
-    { "@type": "Offer", "name": "Base DBD & RBR", "price": "1399000", "priceCurrency": "IDR", "availability": "https://schema.org/InStock" },
-    { "@type": "Offer", "name": "Scalp Tools v3", "price": "3000000", "priceCurrency": "IDR", "availability": "https://schema.org/InStock" }
+    { "@type": "Offer", "name": "FDA Base", "price": "999000", "priceCurrency": "IDR", "priceValidUntil": "2026-12-31", "availability": "https://schema.org/InStock" },
+    { "@type": "Offer", "name": "Base DBD & RBR", "price": "1399000", "priceCurrency": "IDR", "priceValidUntil": "2026-12-31", "availability": "https://schema.org/InStock" },
+    { "@type": "Offer", "name": "Scalp Tools v3", "price": "3000000", "priceCurrency": "IDR", "priceValidUntil": "2026-12-31", "availability": "https://schema.org/InStock" }
   ]
 }
 </script>
@@ -73,6 +73,7 @@
   }
 
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html{scroll-behavior:smooth;scroll-padding-top:86px}
   body{
     margin:0;
@@ -137,7 +138,7 @@
   }
   .nav.scrolled{border-bottom-color:var(--line);background:rgba(6,8,13,.92)}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;height:70px}
-  .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;white-space:nowrap}
   .logo-mark{
     width:36px;height:36px;border-radius:11px;flex:none;
     background:linear-gradient(135deg,#00e5a8,#0a8f74);
@@ -360,6 +361,114 @@
     margin:20px 0 0;padding-left:14px;border-left:2px solid rgba(0,229,168,.35);
   }
 
+  /* ---------- Hasil akun real ---------- */
+  .live{
+    position:relative;border-top:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(0,229,168,.045),transparent 55%);
+  }
+  .live .section-head p b{color:#dfe7f2;font-weight:600}
+  .live-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .live-kpis .perf-card b{font-size:clamp(23px,2.6vw,30px)}
+  .live-chart-card{
+    margin-top:16px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:22px;
+  }
+  .live-chart-head{
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;margin-bottom:2px;
+  }
+  .live-chart-head h3{font-size:17px;margin:0}
+  .live-kicker{
+    display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--mint);margin-bottom:5px;
+  }
+  .live-badge{
+    display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;
+    color:#b9c4d3;background:rgba(255,255,255,.03);border:1px solid var(--line);
+    border-radius:999px;padding:6px 11px;white-space:nowrap;
+  }
+  .live-badge .live-dot{width:7px;height:7px;box-shadow:0 0 0 4px rgba(0,229,168,.14)}
+  .live-chart-wrap{margin-top:6px}
+  .live-chart-wrap svg{width:100%;height:auto}
+  .live-chart-foot{
+    display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between;
+    border-top:1px solid var(--line);margin-top:6px;padding-top:12px;
+    font-size:11px;color:#8b97a9;
+  }
+  .live-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .live-mini > div{
+    background:rgba(255,255,255,.025);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;
+  }
+  .live-mini b{
+    display:block;font-family:"Space Grotesk";font-size:15px;font-weight:600;
+    letter-spacing:-.01em;margin-bottom:1px;
+  }
+  .live-mini b em{font-style:normal;font-size:.72em;color:var(--mint);font-weight:500}
+  .live-mini span{font-size:10.5px;color:#8b97a9;line-height:1.4;display:block}
+  .live-table-card{
+    margin-top:22px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;overflow:hidden;
+  }
+  .live-table-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:14px;flex-wrap:wrap;padding:20px 22px 14px;
+  }
+  .live-table-head h3{font-size:17px;margin:0}
+  .live-hint{font-size:10.5px;color:#8b97a9}
+  .live-table-scroll{max-height:420px;overflow:auto;border-top:1px solid var(--line)}
+  .live-table{
+    width:100%;min-width:820px;border-collapse:collapse;
+    font-size:12px;font-variant-numeric:tabular-nums;
+  }
+  .live-table thead th{
+    position:sticky;top:0;z-index:2;background:#0c121d;text-align:left;
+    font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:#8b97a9;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  .live-table td{
+    padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.045);
+    color:#c3cddb;white-space:nowrap;
+  }
+  .live-table tbody tr:hover{background:rgba(0,229,168,.045)}
+  .live-table .num{text-align:right}
+  .live-table .pos{color:var(--mint);font-weight:600}
+  .live-table .neg{color:var(--red);font-weight:600}
+  .live-table .muted{color:#7f8b9d}
+  .live-table .side{
+    display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.06em;
+    padding:2px 6px;border-radius:4px;
+  }
+  .live-table .side.buy{color:#5ff0c0;background:rgba(0,229,168,.12);border:1px solid rgba(0,229,168,.28)}
+  .live-table .side.sell{color:#ff9aa8;background:rgba(255,107,129,.1);border:1px solid rgba(255,107,129,.25)}
+  .live-table tfoot td{
+    position:sticky;bottom:0;background:#0c121d;font-weight:600;
+    padding:10px 14px;border-top:1px solid var(--line-strong);
+  }
+  .live-table-sum{
+    display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:flex-end;
+    padding:14px 22px;border-top:1px solid var(--line);
+    background:rgba(255,255,255,.015);
+  }
+  .live-table-sum div{display:flex;flex-direction:column;gap:1px;text-align:right}
+  .live-table-sum span{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#8b97a9}
+  .live-table-sum b{font-family:"Space Grotesk";font-size:14px;font-weight:600}
+  .live-table-sum .pos{color:var(--mint)}
+  .live-table-sum .neg{color:var(--red)}
+  @media (max-width:860px){
+    .live-kpis{grid-template-columns:1fr 1fr}
+    .live-mini{grid-template-columns:1fr 1fr}
+    .live-chart-card{padding:18px}
+  }
+  @media (max-width:560px){
+    .live-kpis{grid-template-columns:1fr}
+    .live-mini{grid-template-columns:1fr 1fr}
+    .live-chart-foot{font-size:10.5px}
+    .live-table-head{padding:16px 16px 12px}
+    .live-table td,.live-table thead th{padding:8px 12px}
+    .nav-cta{display:none}
+  }
+
   /* ---------- Testimoni ---------- */
   .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .testi{
@@ -527,6 +636,8 @@
     font-weight:500;letter-spacing:0;margin-left:6px;
   }
   .plan .per{font-size:12px;color:var(--muted);font-weight:500;margin-top:5px}
+  .price-next{font-size:10.5px;color:#8b97a9;margin:8px 0 0;line-height:1.5}
+  .price-next b{color:#c9d3e0;font-weight:600}
   .plan .save{
     display:inline-block;align-self:flex-start;margin-top:9px;font-size:11px;font-weight:600;
     color:var(--mint);background:rgba(0,229,168,.1);border-radius:6px;padding:2px 8px;
@@ -760,8 +871,13 @@
 
 <!-- ===== Promo bar ===== -->
 <div class="promo">
-  <strong>Promo akhir tahun:</strong> hemat 33% untuk paket Scalp Tools v3 —
-  berakhir dalam <span class="clock" id="clock">—</span>
+  <span id="promoLive">
+    <strong>Promo akhir tahun:</strong> harga saat ini berlaku sampai 31 Desember 2026 —
+    berakhir dalam <span class="clock" id="clock">—</span>
+  </span>
+  <span id="promoEnded" hidden>
+    <strong>Harga baru:</strong> berlaku mulai 1 Januari 2027.
+  </span>
 </div>
 
 <!-- ===== Navbar ===== -->
@@ -810,7 +926,7 @@
 
         <p class="lead">
           Veltera ScalpTools adalah paket indikator dan EA semi-manual untuk scalping
-          XAUUSD di MT5 — zona entry T0 Tools, base DBD &amp; RBR, dan PAC &amp; Swing
+          XAUUSD di MT5 — zona entry FDA Base, base DBD &amp; RBR, dan PAC &amp; Swing
           Trend M15/H1 dalam satu alur kerja.
         </p>
 
@@ -857,10 +973,10 @@
 
           <div class="equity-row">
             <div>
-              <div class="equity-label">Equity (backtest)</div>
-              <div class="equity">$2.450<small>,00</small></div>
+              <div class="equity-label">Balance real • 3 Des 2026</div>
+              <div class="equity">$589<small>,64</small></div>
             </div>
-            <span class="delta">▲ 145% <span style="font-weight:500;color:#7f8b9d">8 bulan</span></span>
+            <span class="delta">▲ 8,59% <span style="font-weight:500;color:#7f8b9d">1 hari</span></span>
           </div>
 
           <div class="spark" aria-hidden="true">
@@ -881,28 +997,28 @@
                 <line x1="0" y1="66" x2="400" y2="66"/>
                 <line x1="0" y1="99" x2="400" y2="99"/>
               </g>
-              <path d="M0 112 C22 108 34 96 52 99 C70 102 80 78 100 82 C120 86 130 66 150 70 C170 74 180 48 200 54 C220 60 230 38 250 43 C270 48 280 26 300 32 C320 38 332 18 352 22 C372 26 386 12 400 14 L400 132 L0 132 Z" fill="url(#areaGrad)"/>
-              <path d="M0 112 C22 108 34 96 52 99 C70 102 80 78 100 82 C120 86 130 66 150 70 C170 74 180 48 200 54 C220 60 230 38 250 43 C270 48 280 26 300 32 C320 38 332 18 352 22 C372 26 386 12 400 14"
+              <path id="heroArea" d="M0 112 C22 108 34 96 52 99 C70 102 80 78 100 82 C120 86 130 66 150 70 C170 74 180 48 200 54 C220 60 230 38 250 43 C270 48 280 26 300 32 C320 38 332 18 352 22 C372 26 386 12 400 14 L400 132 L0 132 Z" fill="url(#areaGrad)"/>
+              <path id="heroLine" d="M0 112 C22 108 34 96 52 99 C70 102 80 78 100 82 C120 86 130 66 150 70 C170 74 180 48 200 54 C220 60 230 38 250 43 C270 48 280 26 300 32 C320 38 332 18 352 22 C372 26 386 12 400 14"
                     fill="none" stroke="url(#lineGrad)" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="400" cy="14" r="4" fill="#00e5a8"/>
-              <circle cx="400" cy="14" r="9" fill="none" stroke="#00e5a8" stroke-opacity=".3"/>
+              <circle id="heroDot" cx="400" cy="14" r="4" fill="#00e5a8"/>
+              <circle id="heroDotRing" cx="400" cy="14" r="9" fill="none" stroke="#00e5a8" stroke-opacity=".3"/>
             </svg>
           </div>
 
           <div class="term-stats">
-            <div class="tstat"><b>1.65</b><span>Profit factor*</span></div>
-            <div class="tstat"><b>64%</b><span>Win rate*</span></div>
-            <div class="tstat"><b>5.5%</b><span>Max drawdown*</span></div>
+            <div class="tstat"><b>6,24</b><span>Profit factor</span></div>
+            <div class="tstat"><b>80%</b><span>Win rate</span></div>
+            <div class="tstat"><b>0,34%</b><span>Max drawdown</span></div>
           </div>
 
           <div class="positions">
             <div class="pos">
-              <span class="pair"><span class="tag buy">BUY</span> XAUUSD <span style="color:#6f7a8c">0.10</span></span>
-              <span class="pnl">+$84,20</span>
+              <span class="pair"><span class="tag buy">BUY</span> XAUUSD <span style="color:#6f7a8c">0.01</span></span>
+              <span class="pnl">+$7,60</span>
             </div>
             <div class="pos">
-              <span class="pair"><span class="tag sell">SELL</span> XAUUSD <span style="color:#6f7a8c">0.10</span></span>
-              <span class="pnl">+$41,60</span>
+              <span class="pair"><span class="tag buy">BUY</span> XAUUSD <span style="color:#6f7a8c">0.01</span></span>
+              <span class="pnl">+$5,34</span>
             </div>
           </div>
 
@@ -913,7 +1029,7 @@
         </div>
 
         <p class="term-note">
-          *Backtest Jan–Agu 2026, XAUUSD M1. Hasil backtest bukan jaminan hasil live.
+          *Laporan Trade History MT5 #REAL_$500, 3 Des 2026. Hasil masa lalu bukan jaminan hasil ke depan.
         </p>
       </div>
     </div>
@@ -921,12 +1037,114 @@
     <!-- Stats strip -->
     <div class="container stats reveal">
       <div class="stats-grid">
-        <div class="stat"><b>8 <em>bln</em></b><span>Periode backtest*</span></div>
-        <div class="stat"><b>1.65</b><span>Profit factor*</span></div>
-        <div class="stat"><b>64<em>%</em></b><span>Win rate*</span></div>
-        <div class="stat"><b>5.5<em>%</em></b><span>Max drawdown*</span></div>
+        <div class="stat"><b>+$46,64</b><span>Net profit akun real</span></div>
+        <div class="stat"><b>6,24</b><span>Profit factor</span></div>
+        <div class="stat"><b>80<em>%</em></b><span>Win rate</span></div>
+        <div class="stat"><b>0,34<em>%</em></b><span>Max drawdown</span></div>
       </div>
-      <p class="stats-note">*Backtest Jan–Agu 2026, XAUUSD M1, modal $10–$1.000. Kinerja masa lalu tidak menjamin hasil di masa depan.</p>
+      <p class="stats-note">*Akun real #REAL_$500 — Dede Andi Maulana, 3 Des 2026, 35 posisi XAUUSD, modal awal $543,00. Hasil masa lalu tidak menjamin hasil di masa depan.</p>
+    </div>
+  </section>
+
+  <!-- ===== Hasil Akun Real (paling depan) ===== -->
+  <section class="live" id="performa">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Hasil Akun Real • XAUUSD MT5</span>
+        <h2>Bukan backtest. Ini laporan akun real.</h2>
+        <p>Diambil langsung dari Trade History MetaTrader 5 akun <b>#REAL_$500 — Dede Andi Maulana</b> tanggal <b>3 Desember 2026</b>. Modal awal <b>$543,00</b>, 35 posisi XAUUSD ditutup dalam satu hari.</p>
+      </div>
+
+      <div class="live-kpis">
+        <div class="perf-card hl reveal">
+          <b>+$46,64</b>
+          <span>Net profit</span>
+          <small>+8,59% dari modal awal $543,00</small>
+        </div>
+        <div class="perf-card reveal">
+          <b>6,24</b>
+          <span>Profit factor</span>
+          <small>Gross profit $55,54 dibagi gross loss $8,90</small>
+        </div>
+        <div class="perf-card reveal">
+          <b>80<em>%</em></b>
+          <span>Win rate</span>
+          <small>28 profit dari total 35 posisi</small>
+        </div>
+        <div class="perf-card reveal">
+          <b>0,34<em>%</em></b>
+          <span>Max drawdown</span>
+          <small>$1,95 dari puncak balance $574,77</small>
+        </div>
+      </div>
+
+      <div class="live-chart-card reveal">
+        <div class="live-chart-head">
+          <div>
+            <span class="live-kicker">Kurva balance</span>
+            <h3>$543,00 → $589,64</h3>
+          </div>
+          <span class="live-badge"><span class="live-dot"></span> Akun real • 3 Des 2026</span>
+        </div>
+        <div class="live-chart-wrap">
+          <svg id="liveChart" viewBox="0 0 900 300" role="img" aria-label="Kurva balance akun real dari 543 dolar menjadi 589,64 dolar pada 3 Desember 2026"></svg>
+        </div>
+        <div class="live-chart-foot">
+          <span>35 posisi ditutup</span>
+          <span>06:29 → 16:30</span>
+          <span>Recovery factor 23,92</span>
+          <span>Sharpe 0,76</span>
+          <span>Max DD $1,95</span>
+        </div>
+      </div>
+
+      <div class="live-mini reveal">
+        <div><b>35</b><span>Total trade</span></div>
+        <div><b>20 / 15</b><span>Buy / sell</span></div>
+        <div><b>28 <em>profit</em></b><span>Trade profit</span></div>
+        <div><b>7 <em>loss</em></b><span>Trade loss</span></div>
+        <div><b>+$55,54</b><span>Gross profit</span></div>
+        <div><b>-$8,90</b><span>Gross loss (termasuk komisi)</span></div>
+        <div><b>+$1,98 / -$1,27</b><span>Rata-rata profit / loss</span></div>
+        <div><b>+$7,60 / -$1,45</b><span>Largest win / loss</span></div>
+      </div>
+
+      <div class="live-table-card reveal">
+        <div class="live-table-head">
+          <div>
+            <span class="live-kicker">Rincian transaksi</span>
+            <h3>Semua 35 posisi, per detik</h3>
+          </div>
+          <span class="live-hint">Geser tabel untuk melihat semua kolom →</span>
+        </div>
+        <div class="live-table-scroll">
+          <table class="live-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Buka</th>
+                <th>Tutup</th>
+                <th>Arah</th>
+                <th>Lot</th>
+                <th class="num">Harga buka</th>
+                <th class="num">Harga tutup</th>
+                <th class="num">Profit</th>
+                <th class="num">Komisi</th>
+              </tr>
+            </thead>
+            <tbody id="liveTbody"></tbody>
+          </table>
+        </div>
+        <div class="live-table-sum">
+          <div><span>Profit kotor 35 posisi</span><b>+$50,34</b></div>
+          <div><span>Komisi</span><b class="neg">-$3,70</b></div>
+          <div><span>Net profit</span><b class="pos">+$46,64</b></div>
+        </div>
+      </div>
+
+      <p class="perf-note reveal">
+        <strong style="color:#c3cddb;font-weight:600">Sumber:</strong> laporan Trade History MT5 akun #REAL_$500 — Dede Andi Maulana, 3 Desember 2026 pukul 21:32. Profit di tabel adalah profit kotor per posisi; komisi dipotong terpisah. Ini hasil satu hari trading, bukan proyeksi. Hasil masa lalu tidak menjamin hasil di masa depan.
+      </p>
     </div>
   </section>
 
@@ -988,63 +1206,6 @@
           <p>Stop harian dua arah ±3% dari balance awal hari, filter berita USD high impact ±10 menit, batas spread, dan anti-tumpuk layer per sisi.</p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== Performa ===== -->
-  <section class="perf" id="performa">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Performa Backtest</span>
-        <h2>Diuji 8 bulan di XAUUSD M1, bukan klaim kosong.</h2>
-        <p>Hasil pengujian Januari–Agustus 2026 pada XAUUSD timeframe M1. Semua angka di bawah berasal dari backtest, bukan hasil live.</p>
-      </div>
-
-      <div class="perf-grid">
-        <div class="perf-card hl reveal">
-          <b>+145<em>%</em></b>
-          <span>Net profit</span>
-          <small>+$1.450 dari modal awal $1.000</small>
-        </div>
-        <div class="perf-card reveal">
-          <b>1.65</b>
-          <span>Profit factor</span>
-          <small>Di atas 1.50 sudah tergolong sehat untuk scalping M1</small>
-        </div>
-        <div class="perf-card reveal">
-          <b>64<em>%</em></b>
-          <span>Win rate</span>
-          <small>Rasio trade profit terhadap total trade</small>
-        </div>
-        <div class="perf-card reveal">
-          <b>5.5<em>%</em></b>
-          <span>Max drawdown</span>
-          <small>Bisa berbeda tergantung pengaturan risiko user</small>
-        </div>
-        <div class="perf-card reveal">
-          <b>8<em>bln</em></b>
-          <span>Periode backtest</span>
-          <small>Januari – Agustus 2026</small>
-        </div>
-        <div class="perf-card reveal">
-          <b>$10<em>–</em>$1.000</b>
-          <span>Modal awal uji</span>
-          <small>Atau 1.000 USC untuk akun cent</small>
-        </div>
-      </div>
-
-      <p class="perf-note reveal">
-        <strong style="color:#c3cddb;font-weight:600">Catatan:</strong> hasil backtest
-        tidak menjamin performa live. Drawdown, spread, dan disiplin eksekusi di akun
-        riil bisa berbeda. Uji dulu di akun demo sebelum memakai dana sungguhan.
-      </p>
-
-      <!-- OPSIONAL: tambahkan screenshot laporan backtest setelah file tersedia.
-      <figure class="perf-shot">
-        <img src="assets/backtest-xauusd-m1.jpg" alt="Laporan backtest XAUUSD M1 Januari–Agustus 2026" loading="lazy">
-        <figcaption>Laporan backtest MetaTrader 5 — XAUUSD M1.</figcaption>
-      </figure>
-      -->
     </div>
   </section>
 
@@ -1485,12 +1646,13 @@
       <!-- GANTI: harga, isi fitur, dan masa aktif di bawah ini -->
       <div class="plans">
         <article class="plan reveal">
-          <h3>T0 Tools</h3>
-          <p class="plan-sub">FDA Base v1.71 • zona Grade A+</p>
+          <h3>FDA Base</h3>
+          <p class="plan-sub">Indikator zona Grade A+ • v1.71</p>
           <div class="price">
-            <span class="cur">Rp</span><span class="num">999.000</span>
+            <span class="cur">Rp</span><span class="num" data-price-after="1.500.000">999.000</span>
           </div>
           <div class="per">sekali bayar • akses seumur hidup</div>
+          <p class="price-next">Mulai 1 Jan 2027: <b>Rp 1.500.000</b></p>
 
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Indikator FDA Base v1.71</li>
@@ -1501,16 +1663,17 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Update gratis tanpa batas</li>
           </ul>
 
-          <button class="btn btn-ghost btn-block" data-plan="T0 Tools">Pilih T0 Tools</button>
+          <button class="btn btn-ghost btn-block" data-plan="FDA Base">Pilih FDA Base</button>
         </article>
 
         <article class="plan reveal">
           <h3>Base DBD &amp; RBR</h3>
           <p class="plan-sub">Zone DBD-RBR v2.03 • pivot &amp; control</p>
           <div class="price">
-            <span class="cur">Rp</span><span class="num">1.399.000</span>
+            <span class="cur">Rp</span><span class="num" data-price-after="2.300.000">1.399.000</span>
           </div>
           <div class="per">sekali bayar • akses seumur hidup</div>
+          <p class="price-next">Mulai 1 Jan 2027: <b>Rp 2.300.000</b></p>
 
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Indikator Zone DBD-RBR v2.03</li>
@@ -1529,10 +1692,11 @@
           <h3>Scalp Tools v3</h3>
           <p class="plan-sub">FDA Base + Zone DBD-RBR + EA v4.01</p>
           <div class="price">
-            <span class="cur">Rp</span><span class="num">3.000.000</span>
+            <span class="cur">Rp</span><span class="num" data-price-after="4.700.000">3.000.000</span>
             <span class="price-old">4.500.000</span>
           </div>
           <div class="per">sekali bayar • akses seumur hidup</div>
+          <p class="price-next">Mulai 1 Jan 2027: <b>Rp 4.700.000</b></p>
           <span class="save">Hemat 33% — promo sampai 31 Des 2026</span>
 
           <ul>
@@ -1589,7 +1753,7 @@
         </div>
       </div>
 
-      <p class="price-note">Harga promo berlaku sampai 31 Desember 2026. Pembayaran diverifikasi manual sebelum file dan akses dikirim.</p>
+      <p class="price-note" id="priceNote">Harga promo berlaku sampai 31 Desember 2026. Mulai 1 Januari 2027 harga menyesuaikan daftar baru. Pembayaran diverifikasi manual sebelum file dan akses dikirim.</p>
     </div>
   </section>
 
@@ -1646,7 +1810,7 @@
               <label for="paket">Paket <span class="req">*</span></label>
               <select id="paket" name="paket" required>
                 <option value="" disabled selected>Pilih paket</option>
-                <option value="T0 Tools">T0 Tools — Rp 999.000</option>
+                <option value="FDA Base">FDA Base — Rp 999.000</option>
                 <option value="Base DBD &amp; RBR">Base DBD &amp; RBR — Rp 1.399.000</option>
                 <option value="Scalp Tools v3">Scalp Tools v3 — Rp 3.000.000</option>
               </select>
@@ -1696,7 +1860,7 @@
 
         <details>
           <summary>Apa bedanya paket indikator dan Scalp Tools v3?<span class="plus">+</span></summary>
-          <div class="answer"><p>Paket T0 Tools dan Base DBD &amp; RBR berisi indikator untuk membaca area entry. Paket Scalp Tools v3 menggabungkan T0 Tools, Base DBD &amp; RBR, PAC &amp; Swing Trend, plus EA semi-manual untuk 4 akun MT5.</p></div>
+          <div class="answer"><p>Paket FDA Base dan Base DBD &amp; RBR berisi indikator untuk membaca area entry. Paket Scalp Tools v3 menggabungkan FDA Base, Base DBD &amp; RBR, PAC &amp; Swing Trend, plus EA semi-manual untuk 4 akun MT5.</p></div>
         </details>
 
         <details>
@@ -1721,7 +1885,12 @@
 
         <details>
           <summary>Berapa modal minimal yang disarankan?<span class="plus">+</span></summary>
-          <div class="answer"><p>Backtest pada halaman ini memakai modal $10–$1.000 (atau 1.000 USC untuk akun cent). Untuk akun riil, sesuaikan dengan broker dan aturan risiko yang ada di materi panduan.</p></div>
+          <div class="answer"><p>Laporan akun real di halaman ini berjalan dengan modal awal $543. Untuk akun riil, sesuaikan lot dan risiko dengan modal serta ketentuan broker. Panduan pengaturan risiko ada di materi yang kamu terima.</p></div>
+        </details>
+
+        <details>
+          <summary>Apa sumber data performa di halaman ini?<span class="plus">+</span></summary>
+          <div class="answer"><p>Data performa diambil dari laporan Trade History MetaTrader 5 akun #REAL_$500 — Dede Andi Maulana tanggal 3 Desember 2026: 35 posisi XAUUSD, modal awal $543, net profit +$46,64, profit factor 6,24. Ini hasil akun real satu hari, bukan backtest dan bukan proyeksi.</p></div>
         </details>
 
         <details>
@@ -1731,12 +1900,17 @@
 
         <details>
           <summary>Berapa akun yang bisa memakai satu lisensi?<span class="plus">+</span></summary>
-          <div class="answer"><p>Paket T0 Tools dan Base DBD &amp; RBR tidak membatasi jumlah akun. Paket Scalp Tools v3 mencakup 4 akun MT5. Pindah akun tidak dikenakan batas.</p></div>
+          <div class="answer"><p>Paket FDA Base dan Base DBD &amp; RBR tidak membatasi jumlah akun. Paket Scalp Tools v3 mencakup 4 akun MT5. Pindah akun tidak dikenakan batas.</p></div>
         </details>
 
         <details>
           <summary>Bagaimana update dan dukungannya?<span class="plus">+</span></summary>
           <div class="answer"><p>Update versi gratis tanpa batas waktu. Kamu juga mendapat panduan penggunaan dan bantuan instalasi lewat WhatsApp admin.</p></div>
+        </details>
+
+        <details>
+          <summary>Apakah harga akan naik setelah 31 Desember 2026?<span class="plus">+</span></summary>
+          <div class="answer"><p>Ya. Harga promo di halaman ini berlaku sampai 31 Desember 2026. Mulai 1 Januari 2027, FDA Base menjadi Rp 1.500.000, Base DBD &amp; RBR Rp 2.300.000, dan Scalp Tools v3 Rp 4.700.000.</p></div>
         </details>
 
         <details>
@@ -1812,7 +1986,7 @@
 
 <!-- ===== Mobile CTA ===== -->
 <div class="mobile-cta">
-  <div class="mc-price">Mulai dari<b>Rp 999.000</b></div>
+  <div class="mc-price">Mulai dari<b data-price-after="Rp 1.500.000">Rp 999.000</b></div>
   <a class="btn btn-primary" href="#harga">Ambil Akses</a>
 </div>
 
@@ -1831,6 +2005,169 @@
   const BRAND = "Veltera ScalpTools";
 
   const $ = (sel) => document.querySelector(sel);
+
+  /* ---------- Data akun real 3 Des 2026 ----------
+     Sumber: laporan Trade History MT5 #REAL_$500 - Dede Andi Maulana.
+     Format: [buka, tutup, arah, layer, lot, hargaBuka, hargaTutup, profitKotor, komisi]
+  ------------------------------------------------- */
+  const LIVE_START = 543.00;
+  const LIVE_TRADES = [
+    ["09:13:17", "09:13:29", "buy", "L1", 0.01, 3667.35, 3667.90, 0.55, -0.10],
+    ["09:20:41", "09:23:25", "buy", "L2", 0.01, 3666.04, 3667.90, 1.86, -0.10],
+    ["09:24:48", "09:25:06", "buy", "L1", 0.01, 3667.35, 3667.90, 0.55, -0.10],
+    ["09:28:33", "09:34:10", "buy", "L2", 0.01, 3666.04, 3665.39, -0.65, -0.10],
+    ["09:32:25", "09:34:10", "buy", "L3", 0.01, 3664.73, 3665.39, 0.66, -0.10],
+    ["09:32:28", "09:34:10", "buy", "L4", 0.01, 3663.42, 3665.39, 1.97, -0.10],
+    ["09:38:57", "09:40:50", "buy", "L1", 0.01, 3663.76, 3663.63, -0.13, -0.10],
+    ["09:39:31", "09:40:50", "buy", "L2", 0.01, 3662.69, 3663.63, 0.94, -0.10],
+    ["09:48:12", "09:50:56", "buy", "L3", 0.01, 3661.63, 3661.64, 0.01, -0.10],
+    ["09:50:19", "09:50:56", "buy", "L4", 0.01, 3660.56, 3661.64, 1.08, -0.10],
+    ["11:10:11", "11:10:26", "sell", "L1", 0.01, 3656.18, 3655.28, 0.90, -0.10],
+    ["11:11:41", "11:19:55", "sell", "L2", 0.01, 3656.91, 3656.18, 0.73, -0.10],
+    ["11:11:50", "11:19:55", "sell", "L3", 0.01, 3657.35, 3656.18, 1.17, -0.10],
+    ["11:15:00", "11:19:55", "sell", "L4", 0.01, 3658.38, 3656.18, 2.20, -0.10],
+    ["11:15:04", "11:19:55", "sell", "L1", 0.01, 3658.80, 3656.23, 2.57, -0.10],
+    ["11:15:48", "11:19:55", "sell", "L5", 0.01, 3659.11, 3656.18, 2.93, -0.10],
+    ["11:15:48", "11:19:55", "sell", "L2", 0.01, 3659.65, 3656.23, 3.42, -0.10],
+    ["11:22:31", "11:25:10", "sell", "L1", 0.01, 3659.65, 3660.18, -0.53, -0.10],
+    ["11:22:49", "11:25:10", "sell", "L2", 0.01, 3660.66, 3660.18, 0.48, -0.10],
+    ["11:23:34", "11:25:10", "sell", "L3", 0.01, 3661.44, 3660.18, 1.26, -0.10],
+    ["11:39:02", "11:39:24", "sell", "L1", 0.01, 3671.92, 3670.68, 1.24, -0.10],
+    ["11:44:30", "11:45:57", "sell", "L2", 0.01, 3673.08, 3674.05, -0.97, -0.10],
+    ["11:44:39", "11:45:57", "sell", "L3", 0.01, 3674.25, 3674.05, 0.20, -0.10],
+    ["11:45:15", "11:45:57", "sell", "L4", 0.02, 3675.40, 3674.05, 2.70, -0.20],
+    ["11:47:00", "11:48:59", "sell", "L5", 0.02, 3676.57, 3676.69, -0.24, -0.20],
+    ["14:11:21", "14:16:39", "buy", "L1", 0.01, 3727.81, 3733.13, 5.32, -0.10],
+    ["15:45:58", "15:49:11", "buy", "L1", 0.01, 3754.78, 3753.55, -1.23, -0.10],
+    ["15:47:06", "15:49:11", "buy", "L2", 0.01, 3752.42, 3753.55, 1.13, -0.10],
+    ["15:47:21", "15:49:11", "buy", "L3", 0.01, 3750.06, 3753.55, 3.49, -0.10],
+    ["15:54:44", "15:55:00", "buy", "L1", 0.01, 3756.15, 3757.51, 1.36, -0.10],
+    ["15:57:27", "16:30:06", "buy", "L2", 0.01, 3753.89, 3752.44, -1.45, -0.10],
+    ["15:57:59", "16:30:06", "buy", "L3", 0.01, 3751.63, 3752.44, 0.81, -0.10],
+    ["16:00:01", "16:30:06", "buy", "L4", 0.01, 3749.37, 3752.44, 3.07, -0.10],
+    ["16:00:07", "16:30:06", "buy", "L5", 0.01, 3747.10, 3752.44, 5.34, -0.10],
+    ["16:00:56", "16:30:06", "buy", "L6", 0.01, 3744.84, 3752.44, 7.60, -0.10]
+  ];
+
+  function renderLiveAccount() {
+    const tbody = $("#liveTbody");
+    const nf = (n, d = 2) =>
+      n.toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const usd = (n) => (n >= 0 ? "+$" : "-$") + nf(Math.abs(n));
+
+    if (tbody) {
+      tbody.innerHTML = LIVE_TRADES.map((t, i) => {
+        const [open, close, side, layer, lot, po, pc, profit, comm] = t;
+        return `<tr>
+          <td class="muted">${i + 1}</td>
+          <td>${open}</td>
+          <td>${close}</td>
+          <td><span class="side ${side}">${side.toUpperCase()}</span> <span class="muted">${layer}</span></td>
+          <td>${nf(lot)}</td>
+          <td class="num">${nf(po)}</td>
+          <td class="num">${nf(pc)}</td>
+          <td class="num ${profit >= 0 ? "pos" : "neg"}">${usd(profit)}</td>
+          <td class="num muted">${usd(comm)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    const svg = $("#liveChart");
+    if (!svg) return;
+
+    const W = 900, H = 300, L = 64, R = 22, T = 24, B = 38;
+    const MIN = 540, MAX = 592;
+    const secs = (s) => {
+      const [h, m, sec] = s.split(":").map(Number);
+      return h * 3600 + m * 60 + sec;
+    };
+    const t0 = secs("06:29:50"), t1 = secs("16:30:06");
+    const X = (t) => L + ((t - t0) / (t1 - t0)) * (W - L - R);
+    const Y = (v) => T + ((MAX - v) / (MAX - MIN)) * (H - T - B);
+
+    // Susun kurva dari event entry (komisi) dan exit (profit), seperti balance MT5.
+    const events = [];
+    LIVE_TRADES.forEach((t) => {
+      events.push({ t: secs(t[0]), v: t[8] }); // komisi saat entry
+      events.push({ t: secs(t[1]), v: t[7] }); // profit kotor saat close
+    });
+    events.sort((a, b) => a.t - b.t);
+
+    let balance = LIVE_START;
+    const pts = [{ t: t0, v: balance }];
+    events.forEach((e) => {
+      balance += e.v;
+      pts.push({ t: e.t, v: balance });
+    });
+
+    const line = pts
+      .map((p, i) => `${i ? "L" : "M"}${X(p.t).toFixed(1)} ${Y(p.v).toFixed(1)}`)
+      .join(" ");
+    const area = `${line} L${(W - R).toFixed(1)} ${H - B} L${L} ${H - B} Z`;
+
+    const grid = [540, 553, 566, 579, 592].map((v) => `
+      <line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W - R}" y2="${Y(v).toFixed(1)}" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <text x="${L - 4}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" fill="#7f8b9d" font-size="10">$${v}</text>`).join("");
+
+    const xTicks = [
+      [t0, "06:29"], [secs("09:00:00"), "09:00"], [secs("11:00:00"), "11:00"],
+      [secs("13:00:00"), "13:00"], [secs("15:00:00"), "15:00"], [t1, "16:30"]
+    ];
+    const xAxis = xTicks.map(([t, label], i) => {
+      const anchor = i === 0 ? "start" : i === xTicks.length - 1 ? "end" : "middle";
+      return `
+      <text x="${X(t).toFixed(1)}" y="${H - 12}" text-anchor="${anchor}" fill="#7f8b9d" font-size="10">${label}</text>`;
+    }).join("");
+
+    const last = pts[pts.length - 1];
+    const lx = X(last.t).toFixed(1), ly = Y(last.v).toFixed(1);
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="liveAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#00e5a8" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#00e5a8" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="liveLineGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#0a8f74"/>
+          <stop offset=".55" stop-color="#00e5a8"/>
+          <stop offset="1" stop-color="#7dffdb"/>
+        </linearGradient>
+      </defs>
+      ${grid}
+      ${xAxis}
+      <path d="${area}" fill="url(#liveAreaGrad)"/>
+      <path d="${line}" fill="none" stroke="url(#liveLineGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <circle cx="${lx}" cy="${ly}" r="4" fill="#00e5a8"/>
+      <circle cx="${lx}" cy="${ly}" r="9" fill="none" stroke="#00e5a8" stroke-opacity=".3"/>
+    `;
+
+    // Jaga label sumbu tetap terbaca saat chart menyempit di layar kecil.
+    const chartW = svg.clientWidth || W;
+    const labelSize = (8.5 * W / chartW).toFixed(1);
+    svg.querySelectorAll("text").forEach((t) => t.setAttribute("font-size", labelSize));
+
+    // Kurva kecil di hero memakai data yang sama.
+    const heroLine = $("#heroLine");
+    const heroArea = $("#heroArea");
+    if (heroLine && heroArea) {
+      const hw = 400, hh = 132, hmin = 540, hmax = 592;
+      const hx = (t) => ((t - t0) / (t1 - t0)) * hw;
+      const hy = (v) => 6 + ((hmax - v) / (hmax - hmin)) * (hh - 12);
+      const hline = pts
+        .map((p, i) => `${i ? "L" : "M"}${hx(p.t).toFixed(1)} ${hy(p.v).toFixed(1)}`)
+        .join(" ");
+      heroLine.setAttribute("d", hline);
+      heroArea.setAttribute("d", `${hline} L${hw} ${hh} L0 ${hh} Z`);
+
+      const dot = $("#heroDot"), ring = $("#heroDotRing");
+      const ex = hx(last.t).toFixed(1), ey = hy(last.v).toFixed(1);
+      if (dot) { dot.setAttribute("cx", ex); dot.setAttribute("cy", ey); }
+      if (ring) { ring.setAttribute("cx", ex); ring.setAttribute("cy", ey); }
+    }
+  }
+
+  renderLiveAccount();
 
   /* ---------- Tahun footer ---------- */
   const yearEl = $("#year");
@@ -1852,17 +2189,60 @@
   if (waFloat) waFloat.href = waUrl;
   if (waLink) waLink.href = waUrl;
 
-  /* ---------- Countdown promo ---------- */
+  /* ---------- Countdown promo & pergantian harga ---------- */
   const clock = $("#clock");
-  // GANTI tanggal berakhirnya promo di sini
-  const promoEnd = new Date("2026-12-31T23:59:59+07:00").getTime();
+  // Harga promo berlaku sampai 31 Des 2026; harga baru mulai 1 Jan 2027.
+  const promoEnd = new Date("2027-01-01T00:00:00+07:00").getTime();
   const pad = (n) => String(n).padStart(2, "0");
+
+  let pricesApplied = false;
+
+  function applyNewPrices() {
+    if (pricesApplied) return;
+    pricesApplied = true;
+
+    document.querySelectorAll("[data-price-after]").forEach((el) => {
+      el.textContent = el.dataset.priceAfter;
+    });
+
+    document.querySelectorAll(".price-old, .save, .price-next").forEach((el) => {
+      el.hidden = true;
+    });
+
+    const promoLive = $("#promoLive");
+    const promoEnded = $("#promoEnded");
+    if (promoLive) promoLive.hidden = true;
+    if (promoEnded) promoEnded.hidden = false;
+
+    const note = $("#priceNote");
+    if (note) {
+      note.textContent = "Harga yang berlaku per 1 Januari 2027. Pembayaran diverifikasi manual sebelum file dan akses dikirim.";
+    }
+
+    // Selaraskan data terstruktur dengan harga baru.
+    const ld = document.querySelector('script[type="application/ld+json"]');
+    if (ld) {
+      try {
+        const data = JSON.parse(ld.textContent);
+        const next = ["1500000", "2300000", "4700000"];
+        (data.offers || []).forEach((offer, i) => {
+          if (!next[i]) return;
+          offer.price = next[i];
+          delete offer.priceValidUntil;
+        });
+        ld.textContent = JSON.stringify(data);
+      } catch (_) { /* abaikan */ }
+    }
+  }
+
+  if (Date.now() >= promoEnd) applyNewPrices();
 
   function tick() {
     if (!clock) return;
     const diff = promoEnd - Date.now();
     if (diff <= 0) {
       clock.textContent = "berakhir";
+      applyNewPrices();
       return;
     }
     const total = Math.floor(diff / 1000);
