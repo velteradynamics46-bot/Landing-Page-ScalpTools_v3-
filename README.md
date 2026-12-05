@@ -33,6 +33,7 @@ python -m http.server 8080
 | Broker | HFM & Exness (broker MT5 lain tetap bisa), akun Cent/USD |
 | Performa | Akun real #REAL_$500 — Dede Andi Maulana, 3 Des 2026: 35 posisi XAUUSD, modal $543, net +$46,64 (+8,59%), PF 6,24, WR 80%, DD 0,34% |
 | Sumber performa | `PROFIT 2-12-2026.html` (Trade History Report MT5), tanggal 3 Des 2026 21:32 |
+| Gambar hero | Screenshot chart XAUUSD M1 (panel Scalp Tools, FDA Base, RBR, PAC) di atas judul; ditanam sebagai data URI agar HTML tetap satu file. Sumber: `assets/hero-banner.png` |
 | Email | vipotcontrol@gmail.com |
 
 ### Mekanisme harga
@@ -95,9 +96,9 @@ ini untuk melindungi materi yang benar-benar rahasia.
    lalu hapus atribut `hidden`. Jangan mengarang testimoni.
 2. **Kebijakan refund** — saat ini refund hanya jika lisensi gagal diaktifkan.
    Sesuaikan dengan kebijakan bisnis sebenarnya (lihat FAQ).
-3. **Screenshot laporan** — kurva balance di `#performa` digambar otomatis dari
-   data trade. Kalau mau menambahkan screenshot asli MT5, simpan gambarnya di
-   `assets/` lalu tambahkan `<figure>` di section tersebut.
+3. **Screenshot di hero** — gambar chart sudah terpasang di atas judul dan
+   ditanam sebagai data URI. File aslinya ada di `assets/hero-banner.png` bila
+   mau diganti. Kurva balance di `#performa` tetap digambar otomatis dari data trade.
 4. **Aset visual** — logo, foto testimoni, dan OG image belum ada. Tambahkan
    `<meta property="og:image">` (contoh sudah dikomentari di `<head>`).
 5. **Analitik** — GA4, Meta Pixel, TikTok Pixel belum dipasang. Placeholder GA4
